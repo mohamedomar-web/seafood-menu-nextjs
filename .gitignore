@@ -44,6 +44,3 @@ next-env.d.ts
 # local sqlite & uploads
 /data/*.db*
 /data/uploads/
-
-.vercel
-.env*
