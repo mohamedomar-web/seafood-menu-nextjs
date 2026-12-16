@@ -1,4 +1,31 @@
-# Seafood Menu & AI Storefront Platform (Next.js 16)
+<div align="center">
+
+<img src="public/images/abu-ammar-logo.png" alt="Abu Ammar Seafood Logo" width="120" />
+
+<h1>Abu Ammar Seafood — أسماك أبو عمار</h1>
+
+**Full-Stack Arabic (RTL) Seafood Storefront, AI Menu Automation & Telegram Admin Bot**
+
+*Next.js 16 (App Router) · Google Gemini 2.5 Flash · Turso (libSQL) · 2x Retina Poster Renderer · Arabic RTL*
+
+<p>
+  <a href="https://asmak-abuammar.vercel.app">
+    <img src="https://img.shields.io/badge/Live_Demo-asmak--abuammar.vercel.app-16a34a?style=flat-square&logo=googlechrome&logoColor=white" alt="Live Demo" />
+  </a>
+  <img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5" />
+  <img src="https://img.shields.io/badge/Gemini_AI-2.5_Flash-4285F4?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini AI 2.5 Flash" />
+  <br />
+  <img src="https://img.shields.io/badge/Turso_libSQL-Drizzle_ORM-4FF8D2?style=flat-square&logo=turso&logoColor=black" alt="Turso libSQL" />
+  <img src="https://img.shields.io/badge/Telegram-Admin_Bot-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram Admin Bot" />
+  <img src="https://img.shields.io/badge/Layout-Arabic_RTL-7e22ce?style=flat-square" alt="Arabic RTL" />
+</p>
+
+<h3><a href="https://asmak-abuammar.vercel.app">🌐 Live Demo — asmak-abuammar.vercel.app</a></h3>
+
+</div>
+
+---
 
 A full-stack, mobile-first Arabic (RTL) seafood storefront, live menu management dashboard, **Google Gemini AI** automation suite, and **Telegram Admin Bot** built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Drizzle ORM + Turso (libSQL)**, and **Vercel Blob**.
 
@@ -44,7 +71,9 @@ Manage the entire menu without opening the dashboard (`src/lib/telegram.ts`, `/a
   - Protected by `jose` JWT (`HttpOnly`, `SameSite=Lax`, `Secure` cookies) and Turso-backed IP rate limiting.
   - Live menu editor, Smart Import modal, AI Image Studio, 1-click WhatsApp Poster exporter (`html-to-image` + Web Share API), and Telegram Bot configuration.
 - **SEO & Security**:
-  - `JSON-LD` (`Restaurant` + `FAQPage`), dynamic `sitemap.xml` & `robots.txt`, `1200×630` Open Graph & Twitter card, PWA `manifest.webmanifest`, and security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
+  - Structured `JSON-LD` (`WebSite`, `Restaurant` / `SeafoodRestaurant` with `GeoCircle` `areaServed` & live `hasMenu` EGP pricing, and `FAQPage`).
+  - Dynamic database-backed `sitemap.xml` (with Google Image Sitemap entries and on-demand revalidation on every menu update) & `robots.txt`.
+  - Local Arabic & "near me" SEO metadata, `1200×630` Open Graph & Twitter cards, PWA `manifest.webmanifest`, and security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
 
 ---
 
@@ -67,13 +96,15 @@ src/
 │   │   ├── auth/               # JWT login, logout, session check
 │   │   └── telegram/webhook/   # Telegram Bot webhook endpoint
 │   ├── poster-render/          # Dedicated server-rendered poster view (noindex)
+│   ├── robots.ts               # Dynamic robots.txt
+│   ├── sitemap.ts              # Dynamic DB-backed sitemap.xml + image sitemap
 │   └── page.tsx                # Public storefront
 ├── components/
 │   ├── admin/                  # Dashboard, SmartImport, ImageStudio, PosterTab, TelegramCard
 │   ├── storefront/             # Header, Hero, Menu, Offers, WhyUs, Location, Faq, Footer
 │   └── MenuPosterView.tsx      # Shared poster layout (client export + server Puppeteer)
 ├── db/                         # Drizzle schema, libSQL client, queries
-└── lib/                        # Arabic NLP, Gemini AI, Telegram bot, Puppeteer renderer, auth
+└── lib/                        # Arabic NLP, Gemini AI, Telegram bot, Puppeteer renderer, site URL, auth
 ```
 
 ---
