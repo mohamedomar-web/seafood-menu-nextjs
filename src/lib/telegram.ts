@@ -393,6 +393,7 @@ async function applyPendingImport(options: {
   revalidatePath("/");
   revalidatePath("/poster-render");
   revalidatePath("/admin");
+  revalidatePath("/sitemap.xml");
   await deleteAppSetting(pendingKey(chatId));
 
   await sendTelegramMessage(
@@ -547,6 +548,7 @@ export async function handleTelegramUpdate(
       revalidatePath("/");
   revalidatePath("/poster-render");
   revalidatePath("/admin");
+  revalidatePath("/sitemap.xml");
       await deleteAppSetting(BACKUP_KEY);
       await sendTelegramMessage(
         botToken,
@@ -782,6 +784,7 @@ export async function handleTelegramUpdate(
     revalidatePath("/");
   revalidatePath("/poster-render");
   revalidatePath("/admin");
+  revalidatePath("/sitemap.xml");
     await deleteAppSetting(BACKUP_KEY);
     await sendTelegramMessage(
       botToken,
@@ -953,6 +956,7 @@ export async function handleTelegramUpdate(
   revalidatePath("/");
   revalidatePath("/poster-render");
   revalidatePath("/admin");
+  revalidatePath("/sitemap.xml");
 
   await sendTelegramMessage(
     botToken,

@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { asc, eq } from "drizzle-orm";
+import { asc, eq, max } from "drizzle-orm";
 import { client, db } from "./index";
 import { appSettings, cookingServices, menuItems } from "./schema";
 import {
@@ -12,6 +12,7 @@ import {
   normalizeDigits,
   sortMenuItems,
 } from "@/lib/arabic";
+import { isValidEgyptMobile } from "@/lib/contact";
 import type {
   AdminData,
   CookingService,
@@ -121,6 +122,25 @@ function selectHeroDeal(items: MenuItem[], heroDealId: string): MenuItem | null 
   return items.find((it) => it.available) || null;
 }
 
+export async function getLatestMenuUpdatedAt(): Promise<Date> {
+  try {
+    await ensureDbReady();
+    const rows = await db
+      .select({ latest: max(menuItems.updatedAt) })
+      .from(menuItems);
+    const latest = rows[0]?.latest;
+    if (latest) {
+      const parsed = new Date(latest);
+      if (!Number.isNaN(parsed.getTime())) {
+        return parsed;
+      }
+    }
+  } catch {
+    // Fallback to current date if DB is unavailable during build
+  }
+  return new Date();
+}
+
 export async function getStorefrontData(): Promise<StorefrontData> {
   await ensureDbReady();
 
@@ -165,6 +185,12 @@ export async function getStorefrontData(): Promise<StorefrontData> {
     } catch {
       // keep defaults
     }
+  }
+  if (!isValidEgyptMobile(posterSettings.phone1)) {
+    posterSettings.phone1 = DEFAULT_POSTER_SETTINGS.phone1;
+  }
+  if (!isValidEgyptMobile(posterSettings.phone2)) {
+    posterSettings.phone2 = DEFAULT_POSTER_SETTINGS.phone2;
   }
 
   return {
@@ -303,6 +329,12 @@ export async function saveAdminData(input: {
       }
     }
   );
+  if (!isValidEgyptMobile(cleanPoster.phone1)) {
+    cleanPoster.phone1 = DEFAULT_POSTER_SETTINGS.phone1;
+  }
+  if (!isValidEgyptMobile(cleanPoster.phone2)) {
+    cleanPoster.phone2 = DEFAULT_POSTER_SETTINGS.phone2;
+  }
 
   const now = new Date().toISOString();
 

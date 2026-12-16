@@ -8,6 +8,7 @@ import {
   stripPhoneToTel,
 } from "@/lib/contact";
 import { DEFAULT_POSTER_SETTINGS } from "@/lib/defaults";
+import { getSiteUrl } from "@/lib/site";
 import type { PosterSettings } from "@/lib/types";
 
 export function Footer({
@@ -35,9 +36,7 @@ export function Footer({
     phone1,
     "مرحباً أسماك أبو عمار، أود الاستفسار والطلب الآن"
   );
-  const siteUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://asmak-abuammar.vercel.app"
-  ).replace(/\/+$/, "");
+  const siteUrl = getSiteUrl();
   const encodedUrl = encodeURIComponent(siteUrl);
   const encodedShareTitle = encodeURIComponent(
     "أسماك أبو عمار — أفضل اختيار للأسماك الطازجة والمأكولات البحرية بالورديان الإسكندرية"
@@ -111,7 +110,7 @@ export function Footer({
                   <a
                     href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                     aria-label="مشاركة على فيسبوك"
                     className="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-blue-500/50 hover:bg-blue-600/20 transition-colors"
                   >
@@ -120,7 +119,7 @@ export function Footer({
                   <a
                     href={`https://api.whatsapp.com/send?text=${encodedWaShareText}`}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                     aria-label="مشاركة على واتساب"
                     className="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-emerald-500/50 hover:bg-emerald-600/20 transition-colors"
                   >
@@ -129,7 +128,7 @@ export function Footer({
                   <a
                     href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedShareTitle}`}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                     aria-label="مشاركة على تويتر"
                     className="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-sky-500/50 hover:bg-sky-600/20 transition-colors"
                   >
@@ -138,7 +137,7 @@ export function Footer({
                   <a
                     href={`https://t.me/share/url?url=${encodedUrl}&text=${encodedShareTitle}`}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                     aria-label="مشاركة على تليجرام"
                     className="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-cyan-500/50 hover:bg-cyan-600/20 transition-colors"
                   >

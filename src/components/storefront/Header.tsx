@@ -79,6 +79,7 @@ export function Header({
                   height={64}
                   sizes="(max-width: 640px) 56px, 64px"
                   loading="eager"
+                  fetchPriority="high"
                   className="w-full h-full object-contain"
                 />
               </div>

@@ -9,6 +9,7 @@ import {
   parseTextMenu,
 } from "@/lib/arabic";
 import { ALLOWED_CATEGORIES } from "@/lib/defaults";
+import { isValidEgyptMobile } from "@/lib/contact";
 import { buildSeafoodImagePrompt } from "@/lib/image-prompt";
 import { saveUploadedImage } from "@/lib/uploads";
 import type {
@@ -290,10 +291,12 @@ export async function parseMenuImageWithAI(options: {
     const ps = (decoded as { poster_settings: Record<string, unknown> })
       .poster_settings;
     if (typeof ps.phone1 === "string" && ps.phone1.trim()) {
-      posterPatch.phone1 = normalizeDigits(ps.phone1).trim();
+      const p1 = normalizeDigits(ps.phone1).trim();
+      if (isValidEgyptMobile(p1)) posterPatch.phone1 = p1;
     }
     if (typeof ps.phone2 === "string" && ps.phone2.trim()) {
-      posterPatch.phone2 = normalizeDigits(ps.phone2).trim();
+      const p2 = normalizeDigits(ps.phone2).trim();
+      if (isValidEgyptMobile(p2)) posterPatch.phone2 = p2;
     }
     if (typeof ps.cooking_note === "string" && ps.cooking_note.trim()) {
       posterPatch.cooking_note = ps.cooking_note.trim();

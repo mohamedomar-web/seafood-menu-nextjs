@@ -59,6 +59,7 @@ export async function PUT(request: NextRequest) {
     revalidatePath("/");
     revalidatePath("/poster-render");
     revalidatePath("/admin");
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json(result, {
       headers: { "Content-Type": "application/json; charset=utf-8" },

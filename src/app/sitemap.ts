@@ -1,17 +1,29 @@
 import type { MetadataRoute } from "next";
+import { getLatestMenuUpdatedAt } from "@/db/queries";
+import { getSiteUrl } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000");
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const siteUrl = getSiteUrl();
+  const lastModified = await getLatestMenuUpdatedAt();
+
   return [
     {
       url: siteUrl,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "daily",
       priority: 1,
+      images: [
+        `${siteUrl}/images/og-share.jpg`,
+        `${siteUrl}/images/abu-ammar-logo.png`,
+        `${siteUrl}/images/hero-bg.webp`,
+        `${siteUrl}/images/dish-shrimp-jumbo.webp`,
+        `${siteUrl}/images/dish-bouri-singari.webp`,
+        `${siteUrl}/images/dish-denis-grilled.webp`,
+        `${siteUrl}/images/dish-bolti-combo.webp`,
+        `${siteUrl}/images/dish-calamari-tagine.webp`,
+      ],
     },
   ];
 }

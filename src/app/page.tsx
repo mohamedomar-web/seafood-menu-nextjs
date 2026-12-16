@@ -18,7 +18,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <JsonLdSchema posterSettings={data.posterSettings} />
+      <JsonLdSchema posterSettings={data.posterSettings} items={data.items} />
       <Header posterSettings={data.posterSettings} />
       <main>
         <HeroSection

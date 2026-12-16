@@ -74,7 +74,7 @@ export function HeroSection({
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.25] tracking-tight">
-              أسماك أبو عمار
+              أسماك أبو عمار{" "}
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-l from-orange-400 via-amber-400 to-orange-500">
                 أفضل اختيار لعشاق السمك
@@ -176,7 +176,7 @@ export function HeroSection({
                     height={192}
                     sizes="(max-width: 640px) 92vw, 400px"
                     quality={72}
-                    priority
+                    preload
                     fetchPriority="high"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />

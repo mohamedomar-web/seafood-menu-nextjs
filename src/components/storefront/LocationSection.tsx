@@ -41,7 +41,7 @@ export function LocationSection({
                   موقع أسماك أبو عمار
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 mt-1 font-medium">
-                  الورديان — الإسكندرية
+                  الورديان — غرب الإسكندرية · أقرب محل ومطعم سمك طازج
                 </p>
               </div>
 
@@ -91,7 +91,7 @@ export function LocationSection({
                       خدمة الدليفري والتوصيل:
                     </strong>
                     <p className="leading-relaxed text-slate-600 mt-0.5">
-                      التوصيل متاح لجميع الأماكن (حساب التوصيل حسب المكان).
+                      توصيل سريع للورديان والمناطق القريبة (القباري، مينا البصل، المكس، كرموز، الدخيلة، العجمي) ولجميع مناطق الإسكندرية (حساب التوصيل حسب المكان).
                     </p>
                   </div>
                 </div>

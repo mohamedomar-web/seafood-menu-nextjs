@@ -112,10 +112,10 @@ export function MenuSection({
             قائمة أسعار المحل الرسمية
           </span>
           <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight mb-2">
-            منيو أسماك أبو عمار
+            منيو وأسعار أسماك أبو عمار اليوم
           </h2>
           <p className="text-slate-600 text-sm sm:text-base">
-            الطلب عبر التليفون أو الواتساب مباشرة · متوفر خدمة التوصيل حسب المكان
+            أسعار السمك والجمبري والمأكولات البحرية اليوم بالورديان الإسكندرية · اطلب بالتليفون أو الواتساب مع توصيل سريع لغرب الإسكندرية.
           </p>
 
           <div className="mt-3 sm:mt-4 inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-sm">

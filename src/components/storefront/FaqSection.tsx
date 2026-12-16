@@ -185,6 +185,36 @@ export function FaqSection({
               </div>
             </div>
           </details>
+
+          <details className="group bg-slate-800/80 rounded-2xl border border-slate-700/80 overflow-hidden transition-all duration-300 open:bg-slate-800 open:border-orange-500/40 open:shadow-lg">
+            <summary className="flex items-center justify-between p-5 cursor-pointer list-none select-none text-right font-bold text-sm sm:text-base text-white group-hover:text-orange-400 transition-colors">
+              <span className="flex items-center gap-3">
+                <MapPin className="w-4 h-4 text-orange-400 shrink-0" />
+                <span>ما هي المناطق القريبة التي يخدمها ويوصل إليها محل أسماك أبو عمار؟</span>
+              </span>
+              <ChevronDown className="w-4 h-4 text-slate-400 transition-transform duration-300 group-open:rotate-180 group-open:text-orange-400 shrink-0 mr-2" />
+            </summary>
+            <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-700/40">
+              <p>
+                يقع محل ومطعم أسماك أبو عمار في قلب <strong>الورديان</strong> ليخدم الباحثين عن أقرب محل سمك أو مطعم أسماك قريب في <strong>غرب الإسكندرية</strong>، بما في ذلك الورديان، القباري، مينا البصل، المكس، كرموز، الدخيلة، العجمي، ومحطة الرمل، مع خدمة توصيل سريعة لجميع مناطق الإسكندرية حسب المكان.
+              </p>
+            </div>
+          </details>
+
+          <details className="group bg-slate-800/80 rounded-2xl border border-slate-700/80 overflow-hidden transition-all duration-300 open:bg-slate-800 open:border-orange-500/40 open:shadow-lg">
+            <summary className="flex items-center justify-between p-5 cursor-pointer list-none select-none text-right font-bold text-sm sm:text-base text-white group-hover:text-orange-400 transition-colors">
+              <span className="flex items-center gap-3">
+                <HelpCircle className="w-4 h-4 text-orange-400 shrink-0" />
+                <span>هل أسعار السمك والجمبري في منيو أسماك أبو عمار محدثة يومياً؟</span>
+              </span>
+              <ChevronDown className="w-4 h-4 text-slate-400 transition-transform duration-300 group-open:rotate-180 group-open:text-orange-400 shrink-0 mr-2" />
+            </summary>
+            <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-700/40">
+              <p>
+                نعم، يتم تحديث <strong>منيو وأسعار أسماك أبو عمار يومياً</strong> على الموقع حسب صيد اليوم وسعر السوق في الورديان والإسكندرية، وتشمل أسعار البلطي والبوري والدنيس والجمبري والسبيط وطرق التسوية المختلفة، ويمكنك الطلب مباشرة عبر واتساب أو الهاتف.
+              </p>
+            </div>
+          </details>
         </div>
 
         <div className="mt-10 p-6 rounded-2xl bg-gradient-to-r from-slate-800 via-slate-900 to-slate-800 border border-slate-700 text-center sm:flex sm:items-center sm:justify-between gap-4">

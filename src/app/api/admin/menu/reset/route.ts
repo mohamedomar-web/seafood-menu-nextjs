@@ -13,6 +13,7 @@ export async function POST() {
   revalidatePath("/");
   revalidatePath("/poster-render");
   revalidatePath("/admin");
+  revalidatePath("/sitemap.xml");
 
   return NextResponse.json(
     {

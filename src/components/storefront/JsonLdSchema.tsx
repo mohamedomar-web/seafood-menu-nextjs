@@ -5,14 +5,36 @@ import {
   toEgyptWhatsAppNumber,
 } from "@/lib/contact";
 import { DEFAULT_POSTER_SETTINGS } from "@/lib/defaults";
-import type { PosterSettings } from "@/lib/types";
+import { getSiteUrl } from "@/lib/site";
+import type { MenuItem, PosterSettings } from "@/lib/types";
 
 export function JsonLdSchema({
   posterSettings = DEFAULT_POSTER_SETTINGS,
+  items = [],
 }: {
   posterSettings?: PosterSettings;
+  items?: MenuItem[];
 }) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
+  const availableItems = items.filter((it) => it.available);
+  const menuItemsSchema = availableItems.map((item) => {
+    const numericPrice = Number(String(item.price || "").replace(/[^\d.]/g, ""));
+    return {
+      "@type": "MenuItem",
+      name: item.title,
+      ...(item.desc ? { description: item.desc } : {}),
+      ...(Number.isFinite(numericPrice) && numericPrice > 0
+        ? {
+            offers: {
+              "@type": "Offer",
+              price: numericPrice,
+              priceCurrency: "EGP",
+              availability: "https://schema.org/InStock",
+            },
+          }
+        : {}),
+    };
+  });
   const phone1 = posterSettings.phone1 || DEFAULT_POSTER_SETTINGS.phone1;
   const phone2 = posterSettings.phone2 || DEFAULT_POSTER_SETTINGS.phone2;
   const addressText = cleanAddressText(
@@ -23,6 +45,15 @@ export function JsonLdSchema({
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: "أسماك أبو عمار",
+        inLanguage: "ar-EG",
+        description:
+          "مطعم ومحل أسماك أبو عمار بالورديان الإسكندرية — أسماك طازجة يومياً، تسوية على الفحم وقلي وسنجاري وصواني وتوصيل سريع لغرب الإسكندرية.",
+      },
+      {
         "@type": ["Restaurant", "SeafoodRestaurant"],
         "@id": `${siteUrl}/#restaurant`,
         name: "أسماك أبو عمار",
@@ -31,9 +62,13 @@ export function JsonLdSchema({
           "اسماك ابو عمار",
           "أسماك أبو عمار الورديان",
           "محل أسماك أبو عمار",
+          "مطعم أسماك أبو عمار",
+          "محل سمك أبو عمار الورديان",
         ],
         description:
-          "أسماك طازجة يومياً صيد اليوم من مراكب الإسكندرية، وخدمات تسوية متقنة (مشوي على الفحم، مقلي، سنجاري، صواني وطواجن)، وتوصيل لجميع مناطق الإسكندرية.",
+          "مطعم ومحل أسماك أبو عمار بالورديان الإسكندرية — أسماك طازجة يومياً صيد اليوم من مراكب الإسكندرية، تسوية على الفحم، قلي، سنجاري، صواني وطواجن، وتوصيل سريع للورديان وغرب الإسكندرية والمناطق القريبة.",
+        keywords:
+          "محل سمك قريب، مطعم سمك قريب مني، أقرب محل سمك، مطعم سي فود قريب مني، أسماك أبو عمار، أسعار السمك اليوم في الإسكندرية، أسعار السمك اليوم بالورديان، منيو أسماك أبو عمار، سمك الورديان، سمك غرب الإسكندرية، مأكولات بحرية الإسكندرية، دليفري سمك",
         url: siteUrl,
         logo: `${siteUrl}/images/abu-ammar-logo.png`,
         image: [
@@ -56,8 +91,47 @@ export function JsonLdSchema({
           "مأكولات بحرية",
           "أسماك طازجة",
           "مشويات سي فود",
+          "سمك مشوي",
+          "سمك مقلي",
+          "جمبري",
+          "سنجاري",
+          "صواني سمك",
+        ],
+        openingHours: "Mo-Su 10:00-18:00",
+        areaServed: [
+          {
+            "@type": "GeoCircle",
+            geoMidpoint: {
+              "@type": "GeoCoordinates",
+              latitude: 31.1647759,
+              longitude: 29.8717646,
+            },
+            geoRadius: "15000",
+          },
+          { "@type": "City", name: "الإسكندرية" },
+          { "@type": "Place", name: "الورديان" },
+          { "@type": "Place", name: "القباري" },
+          { "@type": "Place", name: "مينا البصل" },
+          { "@type": "Place", name: "المكس" },
+          { "@type": "Place", name: "كرموز" },
+          { "@type": "Place", name: "الدخيلة" },
+          { "@type": "Place", name: "العجمي" },
+          { "@type": "Place", name: "غرب الإسكندرية" },
+          { "@type": "Place", name: "محطة الرمل" },
+          { "@type": "Place", name: "المنشية" },
         ],
         menu: `${siteUrl}/#menu`,
+        ...(menuItemsSchema.length > 0
+          ? {
+              hasMenu: {
+                "@type": "Menu",
+                "@id": `${siteUrl}/#menu`,
+                name: "منيو وأسعار أسماك أبو عمار اليوم",
+                inLanguage: "ar-EG",
+                hasMenuItem: menuItemsSchema,
+              },
+            }
+          : {}),
         sameAs: ["https://www.facebook.com/profile.php?id=100063910899006"],
         address: {
           "@type": "PostalAddress",
@@ -124,7 +198,7 @@ export function JsonLdSchema({
             name: "ما هي أرقام طلب الدليفري والتوصيل لأسماك أبو عمار؟",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "يمكنكم التواصل والطلب مباشرة عبر الهاتف أو الواتساب على الأرقام: فودافون كاش / اتصال 01061777570، وأورانج كاش / اتصال 01277600045. التوصيل متوفر لجميع المناطق (حساب التوصيل حسب المكان).",
+              text: `يمكنكم التواصل والطلب مباشرة عبر الهاتف أو الواتساب على الأرقام: فودافون كاش / اتصال ${phone1}، وأورانج كاش / اتصال ${phone2}. التوصيل متوفر لجميع المناطق (حساب التوصيل حسب المكان).`,
             },
           },
           {
@@ -148,7 +222,23 @@ export function JsonLdSchema({
             name: "ما هي طرق الدفع المتاحة لدى أسماك أبو عمار؟",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "نوفر الدفع النقدي (كاش) عند الاستلام أو في المحل، وكذلك التحويل الإلكتروني الفوري عبر فودافون كاش على رقم 01061777570، وأورانج كاش على رقم 01277600045.",
+              text: `نوفر الدفع النقدي (كاش) عند الاستلام أو في المحل، وكذلك التحويل الإلكتروني الفوري عبر فودافون كاش على رقم ${phone1}، وأورانج كاش على رقم ${phone2}.`,
+            },
+          },
+          {
+            "@type": "Question",
+            name: "ما هي المناطق القريبة التي يخدمها ويوصل إليها محل أسماك أبو عمار؟",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "يقع محل ومطعم أسماك أبو عمار في قلب الورديان ليخدم الباحثين عن أقرب محل سمك أو مطعم أسماك قريب في غرب الإسكندرية، بما في ذلك الورديان، القباري، مينا البصل، المكس، كرموز، الدخيلة، العجمي، ومحطة الرمل، مع خدمة توصيل سريعة لجميع مناطق الإسكندرية حسب المكان.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "هل أسعار السمك والجمبري في منيو أسماك أبو عمار محدثة يومياً؟",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "نعم، يتم تحديث منيو وأسعار أسماك أبو عمار يومياً على الموقع حسب صيد اليوم وسعر السوق في الورديان والإسكندرية، وتشمل أسعار البلطي والبوري والدنيس والجمبري والسبيط وطرق التسوية المختلفة، ويمكنك الطلب مباشرة عبر واتساب أو الهاتف.",
             },
           },
         ],
