@@ -190,7 +190,7 @@ export function MenuSection({
             const unit = item.unit || "ج.م / كيلو";
             const isOffer = Boolean(item.oldPrice);
             return (
-              <div
+              <article
                 key={item.id}
                 className={`product-card bg-white rounded-2xl border ${
                   isOffer
@@ -232,9 +232,9 @@ export function MenuSection({
                       </span>
                     )}
                     <div className="sm:flex sm:items-baseline sm:justify-between sm:gap-2 mb-1">
-                      <p className="text-[15px] sm:text-base font-extrabold text-slate-900 product-title leading-snug">
+                      <h3 className="text-[15px] sm:text-base font-extrabold text-slate-900 product-title leading-snug">
                         {item.title}
-                      </p>
+                      </h3>
                       <div className="hidden sm:block text-left shrink-0">
                         <span className="text-base font-black text-orange-600">
                           {item.price}{" "}
@@ -291,7 +291,7 @@ export function MenuSection({
                     </a>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
@@ -330,9 +330,9 @@ export function MenuSection({
                 <Flame className="w-6 h-6" />
               </div>
               <div>
-                <span className="font-black text-lg text-white block">
+                <h3 className="font-black text-lg text-white block">
                   خدمات التسوية والطهي بالطلب
-                </span>
+                </h3>
                 <span className="text-xs text-slate-300">
                   بنجهزلك طلبك بأي طريقة تسوية تحبها وبأعلى معايير النظافة والجودة:
                 </span>

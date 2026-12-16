@@ -55,7 +55,7 @@ export function OffersSection({
                 : 0;
 
             return (
-              <div
+              <article
                 key={off.id}
                 className="w-[84vw] max-w-[330px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink bg-slate-800/90 border border-amber-500/30 rounded-2xl overflow-hidden hover:border-amber-400 hover:shadow-2xl hover:shadow-amber-500/10 transition-all duration-300 group flex flex-col justify-between"
               >
@@ -97,9 +97,9 @@ export function OffersSection({
 
                 <div className="p-5 flex flex-col flex-1 justify-between">
                   <div>
-                    <p className="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">
+                    <h3 className="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">
                       {off.title}
-                    </p>
+                    </h3>
                     <p className="text-xs sm:text-sm text-slate-300/90 leading-relaxed mb-4">
                       {off.desc}
                     </p>
@@ -142,7 +142,7 @@ export function OffersSection({
                     </div>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
