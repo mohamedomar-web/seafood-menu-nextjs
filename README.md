@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="public/images/abu-ammar-logo.png" alt="Abu Ammar Seafood Logo" width="120" />
-
-<h1>Abu Ammar Seafood — أسماك أبو عمار</h1>
+<h1>Seafood Menu &amp; AI Storefront Platform</h1>
 
 **Full-Stack Arabic (RTL) Seafood Storefront, AI Menu Automation & Telegram Admin Bot**
 
@@ -10,7 +8,7 @@
 
 <p>
   <a href="https://asmak-abuammar.vercel.app">
-    <img src="https://img.shields.io/badge/Live_Demo-asmak--abuammar.vercel.app-16a34a?style=flat-square&logo=googlechrome&logoColor=white" alt="Live Demo" />
+    <img src="https://img.shields.io/badge/Live_Demo-Vercel-16a34a?style=flat-square&logo=vercel&logoColor=white" alt="Live Demo" />
   </a>
   <img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5" />
@@ -21,7 +19,7 @@
   <img src="https://img.shields.io/badge/Layout-Arabic_RTL-7e22ce?style=flat-square" alt="Arabic RTL" />
 </p>
 
-<h3><a href="https://asmak-abuammar.vercel.app">🌐 Live Demo — asmak-abuammar.vercel.app</a></h3>
+<h3><a href="https://asmak-abuammar.vercel.app">🌐 Live Demo — View Production Site</a></h3>
 
 </div>
 
@@ -122,7 +120,7 @@ src/
    cp .env.example .env.local
    ```
    Required/optional variables:
-   - `DATABASE_URL` / `DATABASE_AUTH_TOKEN` (defaults to local `file:./data/abu-ammar.db` in development)
+   - `DATABASE_URL` / `DATABASE_AUTH_TOKEN` (defaults to a local SQLite database in `./data/` during development)
    - `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `SESSION_SECRET`
    - `GEMINI_API_KEY` (for AI vision parsing & image generation)
    - `TELEGRAM_BOT_TOKEN` / `TELEGRAM_ALLOWED_CHAT_IDS` / `TELEGRAM_WEBHOOK_SECRET`
