@@ -56,7 +56,7 @@ export function PrintablePosterTab({
           setPosterHeight(nextHeight);
         }
       }
-      if (!wrapperRef.current || fullZoom || window.innerWidth > 960) {
+      if (!wrapperRef.current || fullZoom || window.innerWidth > POSTER_WIDTH + 40) {
         setScale(1);
         return;
       }

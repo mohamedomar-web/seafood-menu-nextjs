@@ -1,128 +1,81 @@
 import React from "react";
 import type { CookingService, MenuItem, PosterSettings } from "@/lib/types";
 
-export const POSTER_WIDTH = 920;
+export const POSTER_WIDTH = 880;
 
 type PosterSectionKey = "fish" | "shrimp" | "frozen" | "cooking";
-type ItemSectionKey = "fish" | "shrimp" | "frozen";
 
 function getSidesColumns(count: number): number {
   if (count <= 1) return 1;
   if (count <= 5) return count;
   if (count === 6) return 3;
-  if (count <= 8) return 4;
-  return 5;
+  return 4;
 }
 
 function balanceTwoCols(
   activeKeys: PosterSectionKey[],
   weights: Record<PosterSectionKey, number>
-) {
-  const right: PosterSectionKey[] = [];
-  const left: PosterSectionKey[] = [];
+): {
+  rightCol: PosterSectionKey[];
+  leftCol: PosterSectionKey[];
+  maxWeight: number;
+} {
+  const rightCol: PosterSectionKey[] = [];
+  const leftCol: PosterSectionKey[] = [];
   let rightWeight = 0;
   let leftWeight = 0;
 
   if (activeKeys.includes("fish")) {
-    right.push("fish");
+    rightCol.push("fish");
     rightWeight += weights.fish;
   }
   if (activeKeys.includes("shrimp")) {
-    left.push("shrimp");
+    leftCol.push("shrimp");
     leftWeight += weights.shrimp;
+  } else if (activeKeys.includes("frozen")) {
+    leftCol.push("frozen");
+    leftWeight += weights.frozen;
   }
 
   for (const key of activeKeys) {
-    if (key === "fish" || key === "shrimp") continue;
+    if (rightCol.includes(key) || leftCol.includes(key)) continue;
     if (rightWeight <= leftWeight) {
-      right.push(key);
+      rightCol.push(key);
       rightWeight += weights[key];
     } else {
-      left.push(key);
+      leftCol.push(key);
       leftWeight += weights[key];
     }
   }
 
-  return { right, left, rightWeight, leftWeight };
-}
-
-function distributeSections(
-  weights: Record<PosterSectionKey, number>,
-  counts: Record<ItemSectionKey, number>
-): {
-  fullWidthSections: ItemSectionKey[];
-  rightColSections: PosterSectionKey[];
-  leftColSections: PosterSectionKey[];
-} {
-  const activeKeys = (
-    ["fish", "shrimp", "frozen", "cooking"] as PosterSectionKey[]
-  ).filter((k) => weights[k] > 0);
-
-  if (activeKeys.length === 0) {
-    return { fullWidthSections: [], rightColSections: [], leftColSections: [] };
-  }
-
-  if (activeKeys.length === 1) {
-    const only = activeKeys[0];
-    if (only !== "cooking" && counts[only] >= 8) {
-      return {
-        fullWidthSections: [only],
-        rightColSections: [],
-        leftColSections: [],
-      };
-    }
-    return {
-      fullWidthSections: [],
-      rightColSections: [only],
-      leftColSections: [],
-    };
-  }
-
-  const initial = balanceTwoCols(activeKeys, weights);
-
-  if (Math.abs(initial.rightWeight - initial.leftWeight) >= 5.5) {
-    const tallerCol =
-      initial.rightWeight > initial.leftWeight ? initial.right : initial.left;
-    const candidate = tallerCol
-      .filter((k): k is ItemSectionKey => k !== "cooking" && counts[k] >= 8)
-      .sort((a, b) => weights[b] - weights[a])[0];
-
-    if (candidate) {
-      const remaining = activeKeys.filter((k) => k !== candidate);
-      const rebalanced = balanceTwoCols(remaining, weights);
-      return {
-        fullWidthSections: [candidate],
-        rightColSections: rebalanced.right,
-        leftColSections: rebalanced.left,
-      };
-    }
-  }
-
   return {
-    fullWidthSections: [],
-    rightColSections: initial.right,
-    leftColSections: initial.left,
+    rightCol,
+    leftCol,
+    maxWeight: Math.max(rightWeight, leftWeight),
   };
 }
 
 function PosterItemRow({
   item,
+  index,
   compact = false,
 }: {
   item: MenuItem;
+  index: number;
   compact?: boolean;
 }) {
-  const isExtraLong = item.title.length + (item.badge?.length ?? 0) > 38;
-
   return (
     <div
       style={{
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: "6px",
-        padding: "2px 0",
-        minHeight: compact ? "26px" : "29px",
+        gap: "8px",
+        padding: compact ? "3px 7px" : "4px 8px",
+        minHeight: compact ? "30px" : "34px",
+        borderRadius: "7px",
+        background:
+          index % 2 === 1 ? "rgba(255, 255, 255, 0.05)" : "transparent",
       }}
     >
       <div
@@ -130,50 +83,21 @@ function PosterItemRow({
           display: "flex",
           alignItems: "center",
           gap: "6px",
-          flexWrap: "nowrap",
-          ...(isExtraLong
-            ? { flex: "0 1 auto", minWidth: 0 }
-            : { flexShrink: 0, whiteSpace: "nowrap" }),
+          minWidth: 0,
+          flex: "1 1 auto",
         }}
       >
         <span
           style={{
             fontWeight: 800,
             color: "#ffffff",
-            fontSize: compact ? "13px" : "14px",
+            fontSize: compact ? "16.5px" : "18px",
             lineHeight: 1.3,
-            whiteSpace: isExtraLong ? "normal" : "nowrap",
           }}
         >
           {item.title}
         </span>
-        {item.badge && (
-          <span
-            style={{
-              flexShrink: 0,
-              fontSize: "9.5px",
-              fontWeight: 800,
-              background: "#ea580c",
-              color: "#ffffff",
-              padding: "1.5px 6px",
-              lineHeight: 1.2,
-              borderRadius: "4px",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {item.badge}
-          </span>
-        )}
       </div>
-
-      <div
-        style={{
-          flex: "1 1 8px",
-          borderBottom: "1.5px dotted rgba(255,255,255,0.22)",
-          margin: "0 4px",
-          minWidth: "8px",
-        }}
-      />
 
       <div
         style={{
@@ -187,8 +111,8 @@ function PosterItemRow({
         {item.oldPrice && (
           <span
             style={{
-              fontSize: "11.5px",
-              color: "#f87171",
+              fontSize: "13.5px",
+              color: "#fca5a5",
               textDecoration: "line-through",
               fontWeight: 800,
             }}
@@ -198,20 +122,20 @@ function PosterItemRow({
         )}
         <div
           style={{
-            background: "rgba(254, 240, 138, 0.12)",
-            border: "1.5px solid rgba(250, 204, 21, 0.55)",
-            padding: "1.5px 8px",
+            background: "rgba(250, 204, 21, 0.16)",
+            border: "1.5px solid rgba(250, 204, 21, 0.65)",
+            padding: "1.5px 9px",
             borderRadius: "7px",
             textAlign: "center",
-            minWidth: "58px",
-            boxShadow: "0 2px 5px rgba(0,0,0,0.28)",
+            minWidth: "68px",
+            boxShadow: "0 2px 4px rgba(0,0,0,0.25)",
           }}
         >
           <span
             style={{
               color: "#fde047",
               fontWeight: 900,
-              fontSize: compact ? "14px" : "15px",
+              fontSize: compact ? "17.5px" : "19px",
               fontFamily: "'Cairo', monospace, sans-serif",
             }}
           >
@@ -220,7 +144,7 @@ function PosterItemRow({
           <span
             style={{
               color: "#fef08a",
-              fontSize: "11px",
+              fontSize: "12.5px",
               fontWeight: 800,
               marginRight: "2px",
             }}
@@ -262,47 +186,30 @@ export function MenuPosterView({
   );
   const sidesCols = getSidesColumns(sidesItems.length);
 
-  const totalVisibleItems =
-    freshFish.length +
-    shrimpItems.length +
-    frozenItems.length +
-    sidesItems.length;
-  const isDenseMenu = totalVisibleItems >= 32;
-
-  const sectionWeights: Record<PosterSectionKey, number> = {
-    fish: freshFish.length > 0 ? 2.4 + freshFish.length : 0,
-    shrimp: shrimpItems.length > 0 ? 2.4 + shrimpItems.length : 0,
-    frozen: frozenItems.length > 0 ? 2.4 + frozenItems.length : 0,
+  const weights: Record<PosterSectionKey, number> = {
+    fish: freshFish.length > 0 ? 1.8 + freshFish.length : 0,
+    shrimp: shrimpItems.length > 0 ? 1.8 + shrimpItems.length : 0,
+    frozen: frozenItems.length > 0 ? 1.8 + frozenItems.length : 0,
     cooking:
       cookingServices.length > 0
-        ? 2.4 +
-          Math.ceil(cookingServices.length / 2) * 1.45 +
-          (posterSettings.cooking_note ? 0.8 : 0)
+        ? 1.8 + cookingServices.length + (posterSettings.cooking_note ? 0.8 : 0)
         : 0,
   };
 
-  const { fullWidthSections, rightColSections, leftColSections } =
-    distributeSections(sectionWeights, {
-      fish: freshFish.length,
-      shrimp: shrimpItems.length,
-      frozen: frozenItems.length,
-    });
+  const activeKeys = (
+    ["fish", "shrimp", "frozen", "cooking"] as PosterSectionKey[]
+  ).filter((k) => weights[k] > 0);
 
-  const hasTwoColumns =
-    rightColSections.length > 0 && leftColSections.length > 0;
+  const { rightCol, leftCol, maxWeight } = balanceTwoCols(activeKeys, weights);
+  const isDense = maxWeight >= 16;
+  const hasTwoCols = rightCol.length > 0 && leftCol.length > 0;
 
-  function renderSection(
-    key: PosterSectionKey,
-    fullWidth = false,
-    stretchBottom = false
-  ) {
-    const cardPadding = isDenseMenu ? "9px 12px" : "11px 14px";
-    const rowGap = isDenseMenu ? "5px" : "6.5px";
-    const headerFontSize = isDenseMenu ? "15px" : "16px";
+  function renderSection(key: PosterSectionKey, stretchBottom = false) {
+    const headerFontSize = isDense ? "17.5px" : "19px";
     const sectionCardBg =
       theme === "ocean"
-        ? "rgba(6, 22, 44, 0.84)"
-        : "rgba(10, 30, 56, 0.78)";
+        ? "rgba(4, 18, 38, 0.64)"
+        : "rgba(8, 26, 50, 0.84)";
 
     if (key === "fish" || key === "shrimp" || key === "frozen") {
       const sectionMeta =
@@ -317,9 +224,10 @@ export function MenuPosterView({
           key={key}
           style={{
             background: sectionCardBg,
-            border: "1.5px solid rgba(212, 175, 55, 0.45)",
+            backdropFilter: theme === "ocean" ? "blur(3px)" : undefined,
+            border: "1.5px solid rgba(212, 175, 55, 0.5)",
             borderRadius: "12px",
-            padding: cardPadding,
+            padding: "10px 12px",
             boxShadow: "0 4px 14px rgba(0,0,0,0.3)",
             flex: stretchBottom ? 1 : undefined,
           }}
@@ -329,7 +237,7 @@ export function MenuPosterView({
               textAlign: "center",
               borderBottom: "1.5px solid rgba(212, 175, 55, 0.45)",
               paddingBottom: "5px",
-              marginBottom: "8px",
+              marginBottom: "6px",
             }}
           >
             <span
@@ -343,27 +251,18 @@ export function MenuPosterView({
             </span>
           </div>
           <div
-            style={
-              fullWidth
-                ? {
-                    display: "grid",
-                    gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
-                    columnGap: "20px",
-                    rowGap,
-                  }
-                : {
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "flex-start",
-                    gap: rowGap,
-                  }
-            }
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "2px",
+            }}
           >
-            {sectionMeta.list.map((rowItem) => (
+            {sectionMeta.list.map((rowItem, idx) => (
               <PosterItemRow
                 key={rowItem.id}
                 item={rowItem}
-                compact={isDenseMenu}
+                index={idx}
+                compact={isDense}
               />
             ))}
           </div>
@@ -376,9 +275,9 @@ export function MenuPosterView({
         key="cooking"
         style={{
           background: sectionCardBg,
-          border: "1.5px solid rgba(212, 175, 55, 0.45)",
+          border: "1.5px solid rgba(212, 175, 55, 0.5)",
           borderRadius: "12px",
-          padding: cardPadding,
+          padding: "10px 12px",
           boxShadow: "0 4px 14px rgba(0,0,0,0.3)",
           flex: stretchBottom ? 1 : undefined,
         }}
@@ -388,7 +287,7 @@ export function MenuPosterView({
             textAlign: "center",
             borderBottom: "1.5px solid rgba(212, 175, 55, 0.45)",
             paddingBottom: "5px",
-            marginBottom: "8px",
+            marginBottom: "6px",
           }}
         >
           <span
@@ -403,72 +302,61 @@ export function MenuPosterView({
         </div>
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns:
-              cookingServices.length === 1
-                ? "1fr"
-                : "minmax(0, 1fr) minmax(0, 1fr)",
-            gap: "6px",
+            display: "flex",
+            flexDirection: "column",
+            gap: "2px",
           }}
         >
-          {cookingServices.map((srv, idx) => {
-            const isOddLast =
-              cookingServices.length > 1 &&
-              cookingServices.length % 2 === 1 &&
-              idx === cookingServices.length - 1;
-            return (
-              <div
-                key={idx}
+          {cookingServices.map((srv, idx) => (
+            <div
+              key={idx}
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: "8px",
+                padding: "4px 8px",
+                minHeight: "34px",
+                borderRadius: "7px",
+                background:
+                  idx % 2 === 1 ? "rgba(255, 255, 255, 0.05)" : "transparent",
+              }}
+            >
+              <span
                 style={{
-                  gridColumn: isOddLast ? "1 / -1" : undefined,
-                  background: "rgba(15, 23, 42, 0.75)",
-                  border: "1px solid rgba(251, 146, 60, 0.4)",
-                  borderRadius: "8px",
-                  padding: "5px 8px",
-                  minHeight: "34px",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: "6px",
-                  boxSizing: "border-box",
+                  color: "#ffffff",
+                  fontSize: "16.5px",
+                  fontWeight: 800,
+                  lineHeight: 1.3,
                 }}
               >
-                <span
-                  style={{
-                    color: "#ffffff",
-                    fontSize: "12.5px",
-                    fontWeight: 800,
-                    lineHeight: 1.25,
-                  }}
-                >
-                  {srv.title}
-                </span>
-                <span
-                  style={{
-                    color: "#fde047",
-                    fontSize: "13.5px",
-                    fontWeight: 900,
-                    background: "rgba(254, 240, 138, 0.12)",
-                    padding: "1.5px 7px",
-                    borderRadius: "6px",
-                    border: "1px solid rgba(250, 204, 21, 0.4)",
-                    fontFamily: "'Cairo', monospace",
-                    whiteSpace: "nowrap",
-                    flexShrink: 0,
-                    minWidth: "60px",
-                    textAlign: "center",
-                  }}
-                >
-                  {srv.price}
-                </span>
-              </div>
-            );
-          })}
+                {srv.title}
+              </span>
+              <span
+                style={{
+                  color: "#fde047",
+                  fontSize: "17.5px",
+                  fontWeight: 900,
+                  background: "rgba(250, 204, 21, 0.16)",
+                  padding: "1.5px 9px",
+                  borderRadius: "7px",
+                  border: "1.5px solid rgba(250, 204, 21, 0.65)",
+                  fontFamily: "'Cairo', monospace",
+                  whiteSpace: "nowrap",
+                  flexShrink: 0,
+                  minWidth: "68px",
+                  textAlign: "center",
+                }}
+              >
+                {srv.price}
+              </span>
+            </div>
+          ))}
         </div>
         {posterSettings.cooking_note && (
           <div
             style={{
-              fontSize: "11px",
+              fontSize: "13px",
               color: "#cbd5e1",
               textAlign: "center",
               marginTop: "6px",
@@ -493,7 +381,7 @@ export function MenuPosterView({
         background:
           "radial-gradient(circle at 50% 18%, #0d3866 0%, #071f3a 52%, #020b17 100%)",
         color: "#fff",
-        padding: "20px 22px 18px 22px",
+        padding: "16px 20px 16px 20px",
         borderRadius: "0px",
         border: "6px double #d4af37",
         boxShadow: "inset 0 0 36px rgba(0,0,0,0.55)",
@@ -515,7 +403,7 @@ export function MenuPosterView({
               width: "100%",
               height: "100%",
               objectFit: "cover",
-              opacity: 0.42,
+              opacity: 0.85,
               pointerEvents: "none",
               zIndex: 0,
             }}
@@ -526,7 +414,7 @@ export function MenuPosterView({
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(180deg, rgba(5, 25, 52, 0.48) 0%, rgba(4, 18, 38, 0.68) 45%, rgba(2, 11, 23, 0.82) 100%)",
+                "linear-gradient(180deg, rgba(4, 22, 48, 0.22) 0%, rgba(3, 18, 40, 0.34) 50%, rgba(2, 12, 28, 0.48) 100%)",
               pointerEvents: "none",
               zIndex: 0,
             }}
@@ -586,109 +474,106 @@ export function MenuPosterView({
       <div style={{ position: "relative", zIndex: 1 }}>
         <div
           style={{
-            textAlign: "center",
-            marginBottom: "12px",
-            position: "relative",
+            display: "grid",
+            gridTemplateColumns: "74px auto 74px",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "14px",
+            marginBottom: "6px",
+            padding: "6px 20px",
+            borderRadius: "16px",
+            background:
+              "radial-gradient(ellipse at 50% 50%, rgba(2, 12, 28, 0.72) 0%, rgba(2, 12, 28, 0.36) 65%, transparent 100%)",
           }}
         >
           <img
             src="/images/abu-ammar-logo.png"
             alt="أسماك أبو عمار"
             style={{
-              height: "64px",
-              width: "64px",
+              height: "74px",
+              width: "74px",
               objectFit: "contain",
-              margin: "0 auto 6px auto",
               display: "block",
-              filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.65))",
+              filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.75))",
             }}
           />
-          <div
-            style={{
-              fontSize: "21px",
-              fontWeight: 900,
-              lineHeight: 1.25,
-              margin: "0 0 2px 0",
-              color: "#ffd700",
-              textShadow: "0 2px 10px rgba(255, 215, 0, 0.45)",
-              direction: "rtl",
-            }}
-          >
-            بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ
+          <div style={{ textAlign: "center" }}>
+            <div
+              style={{
+                fontSize: "22px",
+                fontWeight: 900,
+                lineHeight: 1.25,
+                margin: "0 0 2px 0",
+                color: "#fde047",
+                textShadow:
+                  "0 2px 10px rgba(0,0,0,0.98), 0 0 4px rgba(0,0,0,0.95)",
+                direction: "rtl",
+              }}
+            >
+              بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ
+            </div>
+            <h1
+              style={{
+                fontSize: "29px",
+                fontWeight: 900,
+                lineHeight: 1.2,
+                margin: 0,
+                color: "#ffffff",
+                textShadow: "0 2px 10px rgba(0,0,0,0.95)",
+              }}
+            >
+              أسماك أبو عمار{" "}
+              <span style={{ color: "#fb923c" }}>— أفضل اختيار</span>
+            </h1>
           </div>
-          <h1
-            style={{
-              fontSize: "27px",
-              fontWeight: 900,
-              lineHeight: 1.2,
-              margin: 0,
-              color: "#ffffff",
-              textShadow: "0 2px 8px rgba(0,0,0,0.85)",
-            }}
-          >
-            أسماك أبو عمار{" "}
-            <span style={{ color: "#fb923c" }}>— أفضل اختيار</span>
-          </h1>
-          <div
-            style={{
-              width: "180px",
-              height: "3px",
-              background:
-                "linear-gradient(90deg, transparent, #ffd700, #fb923c, transparent)",
-              margin: "6px auto 0",
-              borderRadius: "2px",
-            }}
-          />
+          <div aria-hidden="true" />
         </div>
+        <div
+          style={{
+            width: "240px",
+            height: "2.5px",
+            background:
+              "linear-gradient(90deg, transparent, #ffd700, #fb923c, transparent)",
+            margin: "0 auto 10px",
+            borderRadius: "2px",
+          }}
+        />
 
-        {fullWidthSections.length > 0 && (
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "12px",
-              marginBottom: "12px",
-            }}
-          >
-            {fullWidthSections.map((k) => renderSection(k, true))}
-          </div>
-        )}
-
-        {(rightColSections.length > 0 || leftColSections.length > 0) && (
+        {(rightCol.length > 0 || leftCol.length > 0) && (
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: hasTwoColumns
+              gridTemplateColumns: hasTwoCols
                 ? "minmax(0, 1fr) minmax(0, 1fr)"
                 : "minmax(0, 1fr)",
               gap: "12px",
-              marginBottom: "12px",
+              marginBottom: "10px",
               alignItems: "stretch",
             }}
           >
-            {rightColSections.length > 0 && (
+            {rightCol.length > 0 && (
               <div
                 style={{
                   display: "flex",
                   flexDirection: "column",
-                  gap: "12px",
+                  gap: "10px",
                 }}
               >
-                {rightColSections.map((k, idx) =>
-                  renderSection(k, false, idx === rightColSections.length - 1)
+                {rightCol.map((k, idx) =>
+                  renderSection(k, idx === rightCol.length - 1)
                 )}
               </div>
             )}
-            {leftColSections.length > 0 && (
+            {leftCol.length > 0 && (
               <div
                 style={{
                   display: "flex",
                   flexDirection: "column",
-                  gap: "12px",
+                  gap: "10px",
                 }}
               >
-                {leftColSections.map((k, idx) =>
-                  renderSection(k, false, idx === leftColSections.length - 1)
+                {leftCol.map((k, idx) =>
+                  renderSection(k, idx === leftCol.length - 1)
                 )}
               </div>
             )}
@@ -700,12 +585,13 @@ export function MenuPosterView({
             style={{
               background:
                 theme === "ocean"
-                  ? "rgba(6, 22, 44, 0.86)"
-                  : "rgba(10, 30, 56, 0.82)",
+                  ? "rgba(4, 18, 38, 0.64)"
+                  : "rgba(8, 26, 50, 0.84)",
+              backdropFilter: theme === "ocean" ? "blur(3px)" : undefined,
               border: "1.5px solid rgba(212, 175, 55, 0.5)",
               borderRadius: "12px",
-              padding: "10px 13px",
-              marginBottom: "12px",
+              padding: "9px 12px",
+              marginBottom: "10px",
               boxShadow: "0 4px 14px rgba(0,0,0,0.35)",
             }}
           >
@@ -720,7 +606,7 @@ export function MenuPosterView({
               <span
                 style={{
                   color: "#ffd700",
-                  fontSize: "15.5px",
+                  fontSize: "18px",
                   fontWeight: 900,
                 }}
               >
@@ -739,10 +625,10 @@ export function MenuPosterView({
                 <div
                   key={side.id}
                   style={{
-                    background: "rgba(15, 23, 42, 0.72)",
-                    border: "1px solid rgba(250, 204, 21, 0.35)",
+                    background: "rgba(15, 23, 42, 0.78)",
+                    border: "1px solid rgba(250, 204, 21, 0.4)",
                     borderRadius: "9px",
-                    padding: "6px 6px",
+                    padding: "7px 8px",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
@@ -754,8 +640,7 @@ export function MenuPosterView({
                     style={{
                       color: "#ffffff",
                       fontWeight: 800,
-                      fontSize: "13.5px",
-                      marginBottom: "3px",
+                      fontSize: "16px",
                       lineHeight: 1.25,
                     }}
                   >
@@ -765,9 +650,10 @@ export function MenuPosterView({
                     style={{
                       color: "#fde047",
                       fontWeight: 900,
-                      fontSize: "15px",
-                      background: "rgba(254, 240, 138, 0.12)",
-                      padding: "1.5px 6px",
+                      fontSize: "17.5px",
+                      background: "rgba(250, 204, 21, 0.16)",
+                      border: "1px solid rgba(250, 204, 21, 0.55)",
+                      padding: "1.5px 9px",
                       borderRadius: "6px",
                       display: "inline-block",
                     }}
@@ -783,10 +669,11 @@ export function MenuPosterView({
         <div
           style={{
             background:
-              "linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(234, 88, 12, 0.25) 100%)",
+              "linear-gradient(135deg, rgba(4, 18, 38, 0.72) 0%, rgba(120, 53, 15, 0.55) 100%)",
+            backdropFilter: theme === "ocean" ? "blur(3px)" : undefined,
             border: "2px solid #ffd700",
             borderRadius: "12px",
-            padding: "10px 16px",
+            padding: "10px 14px",
             textAlign: "center",
             boxShadow: "0 4px 18px rgba(0,0,0,0.45)",
           }}
@@ -794,10 +681,10 @@ export function MenuPosterView({
           {posterSettings.order_banner && (
             <div
               style={{
-                fontSize: "15px",
+                fontSize: "16px",
                 fontWeight: 900,
                 color: "#ffd700",
-                marginBottom: "7px",
+                marginBottom: "6px",
               }}
             >
               {posterSettings.order_banner}
@@ -810,10 +697,10 @@ export function MenuPosterView({
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
-                gap: "14px",
+                gap: "12px",
                 fontSize: "17px",
                 fontWeight: 900,
-                marginBottom: "7px",
+                marginBottom: "6px",
                 flexWrap: "wrap",
               }}
             >
@@ -822,8 +709,8 @@ export function MenuPosterView({
                   style={{
                     color: "#ffffff",
                     background: "#dc2626",
-                    padding: "5px 16px",
-                    borderRadius: "10px",
+                    padding: "4px 16px",
+                    borderRadius: "9px",
                     border: "1.5px solid rgba(255,255,255,0.4)",
                     display: "flex",
                     alignItems: "center",
@@ -831,7 +718,7 @@ export function MenuPosterView({
                     boxShadow: "0 3px 10px rgba(220,38,38,0.4)",
                   }}
                 >
-                  <span style={{ fontSize: "14px" }}>
+                  <span style={{ fontSize: "15px" }}>
                     {posterSettings.phone1_label}
                   </span>
                   <bdi
@@ -840,7 +727,7 @@ export function MenuPosterView({
                       fontFamily: "'Cairo', monospace",
                       letterSpacing: "1px",
                       color: "#fde047",
-                      fontSize: "18.5px",
+                      fontSize: "20px",
                       fontWeight: 900,
                     }}
                   >
@@ -853,8 +740,8 @@ export function MenuPosterView({
                   style={{
                     color: "#ffffff",
                     background: "#ea580c",
-                    padding: "5px 16px",
-                    borderRadius: "10px",
+                    padding: "4px 16px",
+                    borderRadius: "9px",
                     border: "1.5px solid rgba(255,255,255,0.4)",
                     display: "flex",
                     alignItems: "center",
@@ -862,7 +749,7 @@ export function MenuPosterView({
                     boxShadow: "0 3px 10px rgba(234,88,12,0.4)",
                   }}
                 >
-                  <span style={{ fontSize: "14px" }}>
+                  <span style={{ fontSize: "15px" }}>
                     {posterSettings.phone2_label}
                   </span>
                   <bdi
@@ -871,7 +758,7 @@ export function MenuPosterView({
                       fontFamily: "'Cairo', monospace",
                       letterSpacing: "1px",
                       color: "#fde047",
-                      fontSize: "18.5px",
+                      fontSize: "20px",
                       fontWeight: 900,
                     }}
                   >
@@ -884,7 +771,7 @@ export function MenuPosterView({
 
           <div
             style={{
-              fontSize: "12.5px",
+              fontSize: "13.5px",
               color: "#f1f5f9",
               fontWeight: 700,
               lineHeight: 1.45,

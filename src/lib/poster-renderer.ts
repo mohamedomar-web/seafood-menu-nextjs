@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import puppeteer from "puppeteer-core";
+import { POSTER_WIDTH } from "@/components/MenuPosterView";
 import type { PosterTheme } from "@/lib/types";
 
 const CHROME_CANDIDATES = [
@@ -100,8 +101,8 @@ export async function renderMenuPosterPng(options: {
   const targetUrl = `${options.baseUrl.replace(/\/+$/, "")}/poster-render?theme=${theme}&_t=${Date.now()}`;
 
   const viewport = {
-    width: 960,
-    height: 1400,
+    width: POSTER_WIDTH + 40,
+    height: 1600,
     deviceScaleFactor: 2,
   };
 
