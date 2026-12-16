@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
 const siteUrl = getSiteUrl();
+const gaId = (process.env.NEXT_PUBLIC_GA_ID || "G-D6WS93BBT4").trim();
 const metaTitle =
   "أسماك أبو عمار | مطعم ومحل سمك طازج بالورديان الإسكندرية";
 const metaDesc =
@@ -147,6 +149,20 @@ export default function RootLayout({
         className="bg-slate-50 font-cairo text-slate-800 antialiased selection:bg-orange-500 selection:text-white"
       >
         {children}
+        {gaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${gaId}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );
