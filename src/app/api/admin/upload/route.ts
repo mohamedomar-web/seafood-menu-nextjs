@@ -1,9 +1,10 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import sharp from "sharp";
 import { getAdminSession } from "@/lib/auth";
 import { saveUploadedImage } from "@/lib/uploads";
 
-const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const MIME_TO_EXT: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
@@ -38,7 +39,7 @@ export async function POST(request: NextRequest) {
 
     if (file.size > MAX_UPLOAD_BYTES) {
       return NextResponse.json(
-        { error: "حجم الصورة يتجاوز الحد الأقصى (5 ميجابايت)." },
+        { error: "حجم الصورة يتجاوز الحد الأقصى (10 ميجابايت)." },
         { status: 400 }
       );
     }
@@ -78,14 +79,38 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const filename = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}.${ext}`;
+    let finalBuffer: Buffer = buffer;
+    let finalExt = ext;
+    let finalMime = file.type;
+    try {
+      finalBuffer = await sharp(buffer)
+        .rotate()
+        .resize({
+          width: 900,
+          height: 900,
+          fit: "inside",
+          withoutEnlargement: true,
+        })
+        .webp({ quality: 80, effort: 4 })
+        .toBuffer();
+      finalExt = "webp";
+      finalMime = "image/webp";
+    } catch (optErr) {
+      console.warn("sharp optimization skipped, saving original:", optErr);
+    }
+
+    const filename = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}.${finalExt}`;
     const url = await saveUploadedImage({
       filename,
-      buffer,
-      contentType: file.type,
+      buffer: finalBuffer,
+      contentType: finalMime,
     });
 
-    return NextResponse.json({ url });
+    return NextResponse.json({
+      url,
+      originalBytes: buffer.length,
+      optimizedBytes: finalBuffer.length,
+    });
   } catch (err) {
     console.error("POST /api/admin/upload error:", err);
     return NextResponse.json(

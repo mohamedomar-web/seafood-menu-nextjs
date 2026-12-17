@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, Phone, Settings, X } from "lucide-react";
 import { WhatsAppIcon } from "@/components/BrandIcons";
+import { StoreStatusBadge } from "@/components/storefront/StoreStatusBadge";
 
 import { buildWhatsAppUrl, stripPhoneToTel } from "@/lib/contact";
 import { ADMIN_HINT_COOKIE, DEFAULT_PHONE1 } from "@/lib/storefront-utils";
@@ -128,6 +129,9 @@ export function Header({
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <div className="hidden xl:inline-flex">
+              <StoreStatusBadge compact />
+            </div>
             <a
               href={`tel:${tel1}`}
               className="hidden lg:flex items-center gap-1.5 text-xs text-slate-300 hover:text-white transition-colors py-1.5 px-3 rounded-lg hover:bg-slate-800"

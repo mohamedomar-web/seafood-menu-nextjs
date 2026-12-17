@@ -2,6 +2,9 @@ import React from "react";
 import Image from "next/image";
 import { Heart, MapPin, Navigation, Phone, Share2 } from "lucide-react";
 import { FacebookIcon, WhatsAppIcon } from "@/components/BrandIcons";
+import { CopyPhoneButton } from "@/components/storefront/CopyPhoneButton";
+import { StoreStatusBadge } from "@/components/storefront/StoreStatusBadge";
+import { WhatsAppQrCard } from "@/components/storefront/WhatsAppQrModal";
 import {
   buildWhatsAppUrl,
   cleanAddressText,
@@ -52,8 +55,8 @@ export function Footer({
         className="cv-auto bg-slate-950 text-slate-300 border-t border-slate-900 pt-14 sm:pt-16 pb-28 md:pb-12"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80">
-            <div className="lg:col-span-4 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-slate-800/80">
+            <div className="lg:col-span-3 space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden flex items-center justify-center shrink-0 shadow-lg ring-2 ring-amber-400/40">
                   <Image
@@ -180,7 +183,7 @@ export function Footer({
               </div>
             </div>
 
-            <div className="lg:col-span-2 space-y-3">
+            <div className="lg:col-span-3 space-y-3">
               <p className="text-white font-bold text-sm tracking-wide">
                 مواعيد العمل
               </p>
@@ -194,11 +197,9 @@ export function Footer({
                   </span>
                 </div>
                 <div className="pt-1">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-green" />
-                    <span>استقبال الطلبات يومياً</span>
-                  </span>
+                  <StoreStatusBadge />
                 </div>
+                <WhatsAppQrCard phone={phone1} />
               </div>
             </div>
 
@@ -208,13 +209,16 @@ export function Footer({
               </p>
 
               <div className="bg-gradient-to-l from-red-600 to-orange-600 rounded-2xl p-3.5 text-white shadow-lg shadow-red-600/20">
-                <div className="flex items-center justify-between mb-0.5">
+                <div className="flex items-center justify-between mb-1">
                   <span className="text-[11px] font-semibold text-red-100">
                     فودافون كاش / اتصال
                   </span>
-                  <span className="text-[10px] bg-white/20 px-1.5 py-0.5 rounded font-bold">
-                    الرئيسي
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <CopyPhoneButton phone={phone1} />
+                    <span className="text-[10px] bg-white/20 px-1.5 py-0.5 rounded font-bold">
+                      الرئيسي
+                    </span>
+                  </div>
                 </div>
                 <a
                   href={`tel:${tel1}`}
@@ -227,9 +231,12 @@ export function Footer({
               </div>
 
               <div className="bg-gradient-to-l from-amber-600 to-orange-600 rounded-2xl p-3 text-white shadow-md shadow-orange-600/10">
-                <span className="text-[10px] font-semibold text-amber-100 block mb-0.5">
-                  أورانج كاش / اتصال إضافي
-                </span>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-[10px] font-semibold text-amber-100">
+                    أورانج كاش / اتصال إضافي
+                  </span>
+                  <CopyPhoneButton phone={phone2} />
+                </div>
                 <a
                   href={`tel:${tel2}`}
                   className="text-lg sm:text-xl font-bold tracking-wider block hover:opacity-90 transition-opacity font-mono"
@@ -302,11 +309,10 @@ export function Footer({
           href={waFloatUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="floating-whatsapp relative w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white flex items-center justify-center shadow-2xl shadow-emerald-600/50 transition-all active:scale-90 group"
+          className="relative w-14 h-14 rounded-full bg-gradient-to-tr from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white flex items-center justify-center shadow-xl shadow-emerald-600/40 transition-all hover:-translate-y-1 active:scale-95 group"
           title="تواصل معنا عبر واتساب - أسماك أبو عمار"
           aria-label="WhatsApp"
         >
-          <span className="whatsapp-ripple-ring absolute inset-0 rounded-full bg-emerald-500 pointer-events-none" />
           <WhatsAppIcon className="w-7 h-7 text-white relative z-10 drop-shadow" />
         </a>
       </div>

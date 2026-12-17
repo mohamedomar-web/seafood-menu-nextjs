@@ -2,3 +2,4 @@ data/
 .env.local
 .env*.local
 scripts/
+mobile/

@@ -44,3 +44,13 @@ next-env.d.ts
 # local sqlite & uploads
 /data/*.db*
 /data/uploads/
+
+# mobile expo app
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/android/
+mobile/ios/
+mobile/.env
+mobile/.env.local
+mobile/.claude/

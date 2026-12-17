@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "أسماك أبو عمار",
+    "slug": "asmak-abu-ammar",
+    "scheme": "abuammar",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#0b1528",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0b1528"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.abuammar.seafood",
+      "infoPlist": {
+        "NSCameraUsageDescription": "التقاط صور الأصناف أو قائمة الأسعار اليومية لاستيرادها بالذكاء الاصطناعي",
+        "NSPhotoLibraryUsageDescription": "اختيار صور الأصناف أو قائمة الأسعار من المعرض",
+        "LSApplicationQueriesSchemes": [
+          "whatsapp",
+          "tel",
+          "maps",
+          "comgooglemaps"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.abuammar.seafood",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0b1528"
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "اختيار صور الأصناف أو قائمة الأسعار",
+          "cameraPermission": "تصوير الأصناف أو قائمة الأسعار اليومية"
+        }
+      ],
+      "expo-status-bar",
+      "expo-image",
+      "expo-splash-screen",
+      "expo-sharing"
+    ],
+    "extra": {
+      "apiBaseUrl": "https://asmak-abuammar.vercel.app",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "1fb75e89-77b8-4be1-a9c8-8fe20b6866f9"
+      }
+    }
+  }
+}

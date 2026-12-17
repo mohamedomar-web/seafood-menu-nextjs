@@ -1,21 +1,30 @@
 import crypto from "node:crypto";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { SignJWT, jwtVerify } from "jose";
 
 export const SESSION_COOKIE_NAME = "abu_ammar_session";
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
+const IS_PROD = process.env.NODE_ENV === "production";
 
 function getSessionSecret(): Uint8Array {
-  const secret =
-    process.env.SESSION_SECRET ||
-    "abu-ammar-dev-secret-change-me-in-production-32chars";
-  return new TextEncoder().encode(secret);
+  const secret = process.env.SESSION_SECRET?.trim();
+  if (IS_PROD && (!secret || secret.length < 32)) {
+    throw new Error(
+      "SESSION_SECRET must be set (>= 32 chars) in production."
+    );
+  }
+  return new TextEncoder().encode(
+    secret || "abu-ammar-dev-secret-change-me-in-production-32chars"
+  );
 }
 
 export function getAdminCredentials(): { username: string; password: string } {
+  const password = IS_PROD
+    ? process.env.ADMIN_PASSWORD || ""
+    : process.env.ADMIN_PASSWORD || "abuammar2026";
   return {
     username: process.env.ADMIN_USERNAME || "admin",
-    password: process.env.ADMIN_PASSWORD || "abuammar2026",
+    password,
   };
 }
 
@@ -24,7 +33,7 @@ export function isDefaultPasswordActive(): boolean {
   return password === "abuammar2026";
 }
 
-function timingSafeEqualStr(a: string, b: string): boolean {
+export function timingSafeEqualStr(a: string, b: string): boolean {
   const bufA = Buffer.from(a, "utf8");
   const bufB = Buffer.from(b, "utf8");
   if (bufA.length !== bufB.length) {
@@ -35,6 +44,7 @@ function timingSafeEqualStr(a: string, b: string): boolean {
 
 export function verifyCredentials(username: string, password: string): boolean {
   const expected = getAdminCredentials();
+  if (!expected.password || !password) return false;
   return (
     timingSafeEqualStr(username.trim(), expected.username) &&
     timingSafeEqualStr(password, expected.password)
@@ -65,6 +75,15 @@ export async function verifySessionToken(
 }
 
 export async function getAdminSession(): Promise<{ username: string } | null> {
+  const headerStore = await headers();
+  const authHeader = headerStore.get("authorization");
+  if (authHeader) {
+    const match = authHeader.match(/^Bearer\s+(.+)$/i);
+    if (match?.[1]) {
+      const session = await verifySessionToken(match[1].trim());
+      if (session) return session;
+    }
+  }
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   return verifySessionToken(token);

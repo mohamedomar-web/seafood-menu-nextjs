@@ -1,5 +1,5 @@
 import React from "react";
-import { getStorefrontData } from "@/db/queries";
+import { getLatestMenuUpdatedAt, getStorefrontData } from "@/db/queries";
 import { JsonLdSchema } from "@/components/storefront/JsonLdSchema";
 import { Header } from "@/components/storefront/Header";
 import { HeroSection } from "@/components/storefront/HeroSection";
@@ -13,7 +13,10 @@ import { Footer } from "@/components/storefront/Footer";
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const data = await getStorefrontData();
+  const [data, updatedAt] = await Promise.all([
+    getStorefrontData(),
+    getLatestMenuUpdatedAt(),
+  ]);
   const totalAvailable = data.items.filter((it) => it.available).length;
 
   return (
@@ -30,6 +33,7 @@ export default async function HomePage() {
           items={data.items}
           cookingServices={data.cookingServices}
           posterSettings={data.posterSettings}
+          updatedAtIso={updatedAt.toISOString()}
         />
         <OffersSection items={data.items} posterSettings={data.posterSettings} />
         <WhyUsSection />

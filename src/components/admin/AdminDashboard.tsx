@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { optimizeImageFileForUpload } from "@/lib/client-image";
 import {
   AlertTriangle,
   Camera,
@@ -365,8 +366,9 @@ export function AdminDashboard({
     e.target.value = "";
     if (!file || !targetId) return;
 
+    const readyFile = await optimizeImageFileForUpload(file);
     const formData = new FormData();
-    formData.append("file", file);
+    formData.append("file", readyFile);
 
     try {
       const res = await fetch("/api/admin/upload", {

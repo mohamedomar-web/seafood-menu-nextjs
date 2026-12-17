@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getTelegramConfig } from "@/db/queries";
+import { timingSafeEqualStr } from "@/lib/auth";
 import { handleTelegramUpdate, type TelegramUpdate } from "@/lib/telegram";
 
 export const maxDuration = 60;
@@ -10,7 +11,10 @@ export async function POST(request: NextRequest) {
     const secretHeader =
       request.headers.get("x-telegram-bot-api-secret-token") || "";
 
-    if (!config.webhookSecret || secretHeader !== config.webhookSecret) {
+    if (
+      !config.webhookSecret ||
+      !timingSafeEqualStr(secretHeader, config.webhookSecret)
+    ) {
       return NextResponse.json(
         { ok: false, message: "Unauthorized" },
         { status: 401 }

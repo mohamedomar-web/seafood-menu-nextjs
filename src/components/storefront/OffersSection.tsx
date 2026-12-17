@@ -49,9 +49,15 @@ export function OffersSection({
           {offersToShow.map((off) => {
             const hasOld = Boolean(off.oldPrice);
             const offUnit = off.unit || "ج.م / كيلو";
+            const priceNum = parseInt(off.price, 10);
+            const oldNum = parseInt(off.oldPrice, 10);
             const savings =
-              hasOld && parseInt(off.oldPrice, 10) > parseInt(off.price, 10)
-                ? parseInt(off.oldPrice, 10) - parseInt(off.price, 10)
+              hasOld && Number.isFinite(oldNum) && Number.isFinite(priceNum) && oldNum > priceNum
+                ? oldNum - priceNum
+                : 0;
+            const discountPct =
+              savings > 0 && oldNum > 0
+                ? Math.round((savings / oldNum) * 100)
                 : 0;
 
             return (
@@ -84,7 +90,9 @@ export function OffersSection({
                     {savings > 0 ? (
                       <span className="inline-flex items-center gap-1 max-w-full bg-emerald-600/95 text-white text-[11px] font-black px-2.5 py-1 rounded-lg shadow-md backdrop-blur-sm">
                         <Tag className="w-3 h-3 shrink-0" />
-                        <span className="truncate">وفر {savings} ج.م</span>
+                        <span className="truncate">
+                          وفر {savings} ج.م{discountPct > 0 ? ` (-${discountPct}%)` : ""}
+                        </span>
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 max-w-full bg-amber-500/95 text-slate-950 text-[11px] font-black px-2.5 py-1 rounded-lg shadow-md backdrop-blur-sm">
