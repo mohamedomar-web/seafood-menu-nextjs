@@ -24,6 +24,7 @@ export default function TabsLayout() {
           marginTop: 2,
         },
         tabBarStyle: {
+          direction: "rtl",
           backgroundColor: COLORS.card,
           borderTopColor: COLORS.border,
           borderTopWidth: 1,

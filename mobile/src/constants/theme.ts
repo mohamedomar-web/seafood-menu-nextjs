@@ -34,6 +34,9 @@ export const isRTL = isEffectiveRTL;
 export const rtlRow = (): "row" | "row-reverse" =>
   isEffectiveRTL() ? "row" : "row-reverse";
 
+export const rtlAlignStart = (): "flex-start" | "flex-end" =>
+  isEffectiveRTL() ? "flex-start" : "flex-end";
+
 export const rtlInputStyle = {
   textAlign: "right" as const,
   writingDirection: "rtl" as const,

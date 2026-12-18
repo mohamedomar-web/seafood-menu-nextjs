@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { CachedImage } from "@/components/CachedImage";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
-import { COLORS, FONTS, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlAlignStart, rtlRow } from "@/constants/theme";
 import { useFavorites } from "@/context/FavoritesContext";
 import { useToast } from "@/context/ToastContext";
 import { API_BASE_URL } from "@/services/api";
@@ -73,7 +73,7 @@ export const ProductCard = React.memo(function ProductCard({
         </View>
 
         <View style={styles.content}>
-          <View style={styles.topInfo}>
+          <View style={[styles.topInfo, { alignItems: rtlAlignStart() }]}>
             {Boolean(item.badge) && (
               <View
                 style={[
@@ -105,7 +105,7 @@ export const ProductCard = React.memo(function ProductCard({
           </View>
 
           <View style={[styles.footer, { flexDirection: rtlRow() }]}>
-            <View style={styles.priceCol}>
+            <View style={[styles.priceCol, { alignItems: rtlAlignStart() }]}>
               <View style={[styles.priceRow, { flexDirection: rtlRow() }]}>
                 <Text style={styles.price}>{item.price}</Text>
                 <Text style={styles.unit}> {item.unit || "ج.م / كيلو"}</Text>

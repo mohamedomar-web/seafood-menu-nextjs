@@ -16,7 +16,13 @@ import { ConfirmModal } from "@/components/admin/ConfirmModal";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { DEFAULT_POSTER_SETTINGS } from "@/constants/catalog";
-import { COLORS, FONTS, rtlInputStyle, rtlRow } from "@/constants/theme";
+import {
+  COLORS,
+  FONTS,
+  rtlAlignStart,
+  rtlInputStyle,
+  rtlRow,
+} from "@/constants/theme";
 import { useCart } from "@/context/CartContext";
 import { useOrdersHistory } from "@/context/OrdersHistoryContext";
 import { useStorefront } from "@/context/StorefrontContext";
@@ -251,7 +257,7 @@ export default function CartScreen() {
                       style={styles.thumb}
                       contentFit="cover"
                     />
-                    <View style={styles.itemInfo}>
+                    <View style={[styles.itemInfo, { alignItems: rtlAlignStart() }]}>
                       <Text style={styles.itemTitle} numberOfLines={2}>
                         {entry.item.title}
                       </Text>
@@ -322,7 +328,7 @@ export default function CartScreen() {
                   </View>
 
                   <View style={[styles.qtyBar, { flexDirection: rtlRow() }]}>
-                    <View style={styles.stepper}>
+                    <View style={[styles.stepper, { flexDirection: rtlRow() }]}>
                       <Pressable
                         onPress={() =>
                           updateQuantity(

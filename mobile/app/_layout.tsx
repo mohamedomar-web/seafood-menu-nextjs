@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
-import { I18nManager, Platform } from "react-native";
+import { I18nManager, Platform, View } from "react-native";
+import { Image } from "expo-image";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
@@ -22,9 +23,10 @@ import { COLORS } from "@/constants/theme";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-if (Platform.OS !== "web" && !I18nManager.isRTL) {
+if (Platform.OS !== "web") {
   I18nManager.allowRTL(true);
   I18nManager.forceRTL(true);
+  I18nManager.swapLeftAndRightInRTL?.(true);
 }
 
 export default function RootLayout() {
@@ -43,6 +45,7 @@ export default function RootLayout() {
         const style = document.createElement("style");
         style.id = "abu-ammar-web-polish";
         style.textContent = `
+          html, body { overscroll-behavior-y: none; }
           ::-webkit-scrollbar { width: 0px; height: 0px; }
           input, textarea { direction: rtl; }
         `;
@@ -58,12 +61,39 @@ export default function RootLayout() {
   }, [fontsLoaded]);
 
   if (!fontsLoaded) {
-    return null;
+    return (
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: COLORS.navy,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <View
+          style={{
+            width: 120,
+            height: 120,
+            borderRadius: 60,
+            borderWidth: 2,
+            borderColor: "rgba(251, 146, 60, 0.55)",
+            backgroundColor: "#0f1e36",
+            overflow: "hidden",
+          }}
+        >
+          <Image
+            source={require("../assets/icon.png")}
+            style={{ width: "100%", height: "100%" }}
+            contentFit="cover"
+          />
+        </View>
+      </View>
+    );
   }
 
   return (
     <ErrorBoundary>
-      <SafeAreaProvider>
+      <SafeAreaProvider style={{ flex: 1, direction: "rtl" }}>
       <AuthProvider>
         <StorefrontProvider>
           <FavoritesProvider>

@@ -53,7 +53,7 @@ export function SwipeDownSheet({
   }, [visible, translateY]);
 
   const finishDrag = (dy: number, vy: number) => {
-    if (dy > 90 || vy > 0.7) {
+    if (dy > 75 || vy > 0.55) {
       Animated.timing(translateY, {
         toValue: 650,
         duration: 160,
@@ -73,7 +73,11 @@ export function SwipeDownSheet({
   const headerPan = useRef(
     PanResponder.create({
       onMoveShouldSetPanResponder: (_, g) =>
-        g.dy > 6 && Math.abs(g.dy) > Math.abs(g.dx),
+        g.dy > 5 && Math.abs(g.dy) > Math.abs(g.dx),
+      onMoveShouldSetPanResponderCapture: (_, g) =>
+        g.dy > 5 && Math.abs(g.dy) > Math.abs(g.dx),
+      onPanResponderTerminationRequest: () => false,
+      onShouldBlockNativeResponder: () => true,
       onPanResponderMove: (_, g) => {
         translateY.setValue(Math.max(0, g.dy));
       },
@@ -91,8 +95,14 @@ export function SwipeDownSheet({
     PanResponder.create({
       onMoveShouldSetPanResponder: (_, g) =>
         scrollYRef.current <= 2 &&
-        g.dy > 14 &&
-        Math.abs(g.dy) > Math.abs(g.dx) * 1.5,
+        g.dy > 8 &&
+        Math.abs(g.dy) > Math.abs(g.dx) * 1.2,
+      onMoveShouldSetPanResponderCapture: (_, g) =>
+        scrollYRef.current <= 2 &&
+        g.dy > 8 &&
+        Math.abs(g.dy) > Math.abs(g.dx) * 1.2,
+      onPanResponderTerminationRequest: () => false,
+      onShouldBlockNativeResponder: () => true,
       onPanResponderMove: (_, g) => {
         translateY.setValue(Math.max(0, g.dy));
       },
@@ -137,7 +147,14 @@ export function SwipeDownSheet({
             { maxHeight, transform: [{ translateY }] },
           ]}
         >
-          <View {...headerPan.panHandlers}>
+          <View
+            {...headerPan.panHandlers}
+            style={
+              Platform.OS === "web"
+                ? ({ touchAction: "none", userSelect: "none" } as unknown as ViewStyle)
+                : undefined
+            }
+          >
             <View style={styles.handleBar} />
             <View style={[styles.header, { flexDirection: rtlRow() }]}>
               <Text style={styles.title} numberOfLines={1}>
@@ -153,6 +170,9 @@ export function SwipeDownSheet({
             <ScrollView
               showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled"
+              bounces={false}
+              overScrollMode="never"
+              nestedScrollEnabled
               scrollEventThrottle={16}
               onScroll={(e) => {
                 scrollYRef.current = e.nativeEvent.contentOffset.y;
