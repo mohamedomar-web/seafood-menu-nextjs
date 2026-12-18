@@ -9,7 +9,7 @@ import {
 import * as ImagePicker from "expo-image-picker";
 import { Ionicons } from "@expo/vector-icons";
 import { SwipeDownSheet } from "@/components/SwipeDownSheet";
-import { COLORS, FONTS, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { parseMenuImageWithAI } from "@/services/api";
 import type { ParsedMenuResult } from "@/types";
 
@@ -228,7 +228,7 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontFamily: FONTS.semiBold,
     color: "#4c1d95",
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     lineHeight: 19,
   },
   errorBox: {
@@ -246,7 +246,7 @@ const styles = StyleSheet.create({
     color: COLORS.danger,
     fontSize: 12.5,
     fontFamily: FONTS.bold,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   btnRow: { gap: 10, marginBottom: 16 },
   pickBtn: {
@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: FONTS.bold,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   itemPrice: {
     fontSize: 13,

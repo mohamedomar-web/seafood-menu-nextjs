@@ -21,8 +21,7 @@ import {
   FONTS,
   rtlAlignStart,
   rtlInputStyle,
-  rtlRow,
-} from "@/constants/theme";
+  rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useCart } from "@/context/CartContext";
 import { useOrdersHistory } from "@/context/OrdersHistoryContext";
 import { useStorefront } from "@/context/StorefrontContext";
@@ -778,7 +777,7 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontFamily: FONTS.semiBold,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   historyTotal: {
     fontSize: 13.5,
@@ -812,7 +811,7 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     fontFamily: FONTS.bold,
     color: COLORS.navy,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   historyLinkBtn: {
     marginTop: 10,
@@ -884,7 +883,7 @@ const styles = StyleSheet.create({
     fontSize: 14.5,
     fontFamily: FONTS.black,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
     width: "100%",
   },
@@ -956,7 +955,7 @@ const styles = StyleSheet.create({
     fontSize: 14.5,
     fontFamily: FONTS.black,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     marginBottom: 10,
   },
   modeRow: {
@@ -1068,7 +1067,7 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     fontFamily: FONTS.regular,
     color: "#92400e",
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     lineHeight: 18,
   },
   bottomBar: {
@@ -1151,7 +1150,7 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontFamily: FONTS.semiBold,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
   },
   deliveryAddressPrompt: {
@@ -1159,7 +1158,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: FONTS.bold,
     color: COLORS.danger,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
   },
   deliveryMetaLine: {
@@ -1167,7 +1166,7 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     fontFamily: FONTS.regular,
     color: COLORS.textMuted,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
   },
   saveDetailsBtn: {
@@ -1287,7 +1286,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: FONTS.regular,
     color: COLORS.textMuted,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
   },
 });

@@ -12,7 +12,7 @@ import { ItemDetailModal } from "@/components/ItemDetailModal";
 import { ProductCard } from "@/components/ProductCard";
 import { HeaderPill, ScreenHeader } from "@/components/ScreenHeader";
 import { DEFAULT_POSTER_SETTINGS } from "@/constants/catalog";
-import { COLORS, FONTS, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useCart } from "@/context/CartContext";
 import { useStorefront } from "@/context/StorefrontContext";
 import { useToast } from "@/context/ToastContext";
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: FONTS.bold,
     color: "#92400e",
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
   },
   emptyBox: {

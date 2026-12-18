@@ -4,7 +4,7 @@ import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { COLORS, FONTS, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useResponsiveLayout } from "@/hooks/useResponsiveLayout";
 
 interface ScreenHeaderProps {
@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     fontSize: 16.5,
     lineHeight: 24,
     fontFamily: FONTS.black,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
   },
   pageRow: {

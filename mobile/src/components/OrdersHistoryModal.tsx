@@ -5,7 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { SwipeDownSheet } from "@/components/SwipeDownSheet";
 import { ConfirmModal } from "@/components/admin/ConfirmModal";
 import { DEFAULT_POSTER_SETTINGS } from "@/constants/catalog";
-import { COLORS, FONTS, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useCart } from "@/context/CartContext";
 import {
   useOrdersHistory,
@@ -266,7 +266,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: FONTS.semiBold,
     color: COLORS.textMuted,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
   },
   card: {
@@ -286,13 +286,13 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontFamily: FONTS.black,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   orderDate: {
     fontSize: 11,
     fontFamily: FONTS.regular,
     color: COLORS.textMuted,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   statusBadge: {
     paddingHorizontal: 10,
@@ -342,7 +342,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: FONTS.semiBold,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   totalRow: {
     justifyContent: "space-between",

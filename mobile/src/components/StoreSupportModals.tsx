@@ -4,7 +4,7 @@ import * as Clipboard from "expo-clipboard";
 import { Ionicons } from "@expo/vector-icons";
 import { SwipeDownSheet } from "@/components/SwipeDownSheet";
 import { FAQ_ITEMS, STORE_LOCATION } from "@/constants/catalog";
-import { COLORS, FONTS, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useToast } from "@/context/ToastContext";
 import type { PosterSettings } from "@/types";
 import {
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: FONTS.semiBold,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     lineHeight: 20,
   },
   infoSub: {
@@ -212,7 +212,7 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontFamily: FONTS.regular,
     color: COLORS.textMuted,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     lineHeight: 19,
   },
   mapBtn: {
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: FONTS.semiBold,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   phoneVal: {
     fontSize: 14,
@@ -297,14 +297,14 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: FONTS.bold,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   faqA: {
     marginTop: 6,
     fontSize: 12.5,
     fontFamily: FONTS.regular,
     color: COLORS.textMuted,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     lineHeight: 19,
   },
 });

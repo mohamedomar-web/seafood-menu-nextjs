@@ -11,7 +11,7 @@ import {
   StoreInfoModal,
 } from "@/components/StoreSupportModals";
 import { DEFAULT_POSTER_SETTINGS } from "@/constants/catalog";
-import { COLORS, FONTS, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useAuth } from "@/context/AuthContext";
 import { useOrdersHistory } from "@/context/OrdersHistoryContext";
 import { useStorefront } from "@/context/StorefrontContext";
@@ -330,13 +330,13 @@ const styles = StyleSheet.create({
     color: "#ffffff",
     fontSize: 16,
     fontFamily: FONTS.black,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   profileSub: {
     color: "#cbd5e1",
     fontSize: 11.5,
     fontFamily: FONTS.regular,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     marginTop: 2,
   },
   editBtn: {
@@ -415,20 +415,20 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: FONTS.black,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   quickSub: {
     fontSize: 11,
     fontFamily: FONTS.regular,
     color: COLORS.textMuted,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     marginTop: 2,
   },
   sectionLabel: {
     fontSize: 12,
     fontFamily: FONTS.bold,
     color: COLORS.textMuted,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     marginBottom: 8,
     paddingHorizontal: 4,
   },
@@ -457,13 +457,13 @@ const styles = StyleSheet.create({
     fontSize: 13.5,
     fontFamily: FONTS.bold,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   rowSub: {
     fontSize: 11,
     fontFamily: FONTS.regular,
     color: COLORS.textMuted,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     marginTop: 1,
   },
   divider: {
@@ -494,13 +494,13 @@ const styles = StyleSheet.create({
     color: "#ffffff",
     fontSize: 14,
     fontFamily: FONTS.black,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   adminSub: {
     color: "#cbd5e1",
     fontSize: 11,
     fontFamily: FONTS.regular,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   profileCard: {
     backgroundColor: COLORS.card,
@@ -535,7 +535,7 @@ const styles = StyleSheet.create({
     fontSize: 14.5,
     fontFamily: FONTS.black,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
   },
   profileCardSub: {
@@ -543,7 +543,7 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     fontFamily: FONTS.regular,
     color: COLORS.textMuted,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
     lineHeight: 17,
   },

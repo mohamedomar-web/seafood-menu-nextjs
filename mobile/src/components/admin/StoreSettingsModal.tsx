@@ -10,7 +10,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { SwipeDownSheet } from "@/components/SwipeDownSheet";
 import { ConfirmModal } from "@/components/admin/ConfirmModal";
-import { COLORS, FONTS, rtlInputStyle, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlInputStyle, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useToast } from "@/context/ToastContext";
 import { fetchTelegramConfig, runTelegramAction } from "@/services/api";
 import type { PosterSettings, TelegramConfig } from "@/types";
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: FONTS.black,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   tgBadge: {
     paddingHorizontal: 8,
@@ -261,7 +261,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: FONTS.bold,
     color: COLORS.textMuted,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     marginBottom: 5,
   },
   input: {

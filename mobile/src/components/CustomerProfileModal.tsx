@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { SwipeDownSheet } from "@/components/SwipeDownSheet";
-import { COLORS, FONTS, rtlInputStyle, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlInputStyle, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useOrdersHistory } from "@/context/OrdersHistoryContext";
 import { useToast } from "@/context/ToastContext";
 
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontFamily: FONTS.bold,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     marginBottom: 6,
   },
   input: {

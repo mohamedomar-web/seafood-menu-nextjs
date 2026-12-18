@@ -14,7 +14,7 @@ import { Image } from "expo-image";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { COLORS, FONTS, rtlInputStyle, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlInputStyle, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useAuth } from "@/context/AuthContext";
 
 export default function AdminLoginScreen() {
@@ -218,13 +218,13 @@ const styles = StyleSheet.create({
     color: "#fca5a5",
     fontSize: 12.5,
     fontFamily: FONTS.bold,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   label: {
     color: "#e2e8f0",
     fontSize: 12.5,
     fontFamily: FONTS.bold,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     marginBottom: 6,
   },
   inputWrap: {

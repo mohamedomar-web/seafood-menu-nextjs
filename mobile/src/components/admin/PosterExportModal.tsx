@@ -14,7 +14,7 @@ import { Image } from "expo-image";
 import * as Sharing from "expo-sharing";
 import { Ionicons } from "@expo/vector-icons";
 import { SwipeDownSheet } from "@/components/SwipeDownSheet";
-import { COLORS, FONTS, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useToast } from "@/context/ToastContext";
 import {
   fetchPosterImageBlob,
@@ -407,7 +407,7 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     fontFamily: FONTS.bold,
     color: "#92400e",
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   saveNowBtn: {
     backgroundColor: COLORS.emerald,
@@ -424,7 +424,7 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontFamily: FONTS.bold,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     marginBottom: 8,
   },
   themeRow: { gap: 8, marginBottom: 14 },

@@ -10,7 +10,7 @@ import { CachedImage } from "@/components/CachedImage";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { SwipeDownSheet } from "@/components/SwipeDownSheet";
-import { COLORS, FONTS, rtlInputStyle, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlInputStyle, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useOrdersHistory } from "@/context/OrdersHistoryContext";
 import { useToast } from "@/context/ToastContext";
 import { API_BASE_URL } from "@/services/api";
@@ -380,7 +380,7 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontFamily: FONTS.black,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
   },
   closeBtn: {
@@ -426,7 +426,7 @@ const styles = StyleSheet.create({
     fontSize: 13.5,
     fontFamily: FONTS.regular,
     color: COLORS.textMuted,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
     lineHeight: 20,
     marginBottom: 16,
@@ -435,7 +435,7 @@ const styles = StyleSheet.create({
     fontSize: 13.5,
     fontFamily: FONTS.bold,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
     marginBottom: 8,
   },

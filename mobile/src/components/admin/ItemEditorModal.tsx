@@ -17,7 +17,7 @@ import {
   ADMIN_CATEGORY_OPTIONS,
   SMART_IMAGE_CATALOG,
 } from "@/constants/catalog";
-import { COLORS, FONTS, rtlInputStyle, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlInputStyle, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useToast } from "@/context/ToastContext";
 import {
   API_BASE_URL,
@@ -421,7 +421,7 @@ const styles = StyleSheet.create({
     fontSize: 16.5,
     fontFamily: FONTS.black,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     marginHorizontal: 6,
   },
   closeBtn: {
@@ -451,13 +451,13 @@ const styles = StyleSheet.create({
     color: COLORS.danger,
     fontSize: 12.5,
     fontFamily: FONTS.bold,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   label: {
     fontSize: 12.5,
     fontFamily: FONTS.bold,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     marginBottom: 6,
   },
   input: {

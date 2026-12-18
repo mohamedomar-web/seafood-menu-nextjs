@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { CachedImage } from "@/components/CachedImage";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
-import { COLORS, FONTS, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { API_BASE_URL } from "@/services/api";
 import type { MenuItem } from "@/types";
 import { parseNumericPrice, resolveRemoteImageUrl } from "@/utils/arabic";
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     color: "#ffffff",
     fontSize: 16,
     fontFamily: FONTS.black,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
     marginBottom: 3,
     width: "100%",
@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
     color: "#cbd5e1",
     fontSize: 11.5,
     fontFamily: FONTS.regular,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
     marginBottom: 6,
     width: "100%",

@@ -10,7 +10,7 @@ import { CachedImage } from "@/components/CachedImage";
 import { Ionicons } from "@expo/vector-icons";
 import { ToggleSwitch } from "@/components/ToggleSwitch";
 import { ADMIN_CATEGORY_OPTIONS } from "@/constants/catalog";
-import { COLORS, FONTS, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { API_BASE_URL } from "@/services/api";
 import type { MenuItem } from "@/types";
 import { resolveRemoteImageUrl } from "@/utils/arabic";
@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
     fontSize: 14.5,
     fontFamily: FONTS.black,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
     width: "100%",
     marginBottom: 4,
@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     fontFamily: FONTS.semiBold,
     color: COLORS.textMuted,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
   },
   oldPriceChip: {
     backgroundColor: "#fee2e2",

@@ -14,7 +14,7 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { COLORS, FONTS, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useResponsiveLayout } from "@/hooks/useResponsiveLayout";
 
 interface SwipeDownSheetProps {
@@ -42,17 +42,24 @@ export function SwipeDownSheet({
   const { isTablet, maxSheetWidth } = useResponsiveLayout();
   const translateY = useRef(new Animated.Value(0)).current;
   const scrollYRef = useRef(0);
+  const scrollViewRef = useRef<ScrollView>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+
+  const setScrollEnabled = (enabled: boolean) => {
+    scrollViewRef.current?.setNativeProps?.({ scrollEnabled: enabled });
+  };
 
   useEffect(() => {
     if (visible) {
       translateY.setValue(0);
       scrollYRef.current = 0;
+      setScrollEnabled(true);
     }
   }, [visible, translateY]);
 
   const finishDrag = (dy: number, vy: number) => {
+    setScrollEnabled(true);
     if (dy > 75 || vy > 0.55) {
       Animated.timing(translateY, {
         toValue: 650,
@@ -72,17 +79,22 @@ export function SwipeDownSheet({
 
   const headerPan = useRef(
     PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: (_, g) =>
-        g.dy > 5 && Math.abs(g.dy) > Math.abs(g.dx),
+        g.dy > 4 && Math.abs(g.dy) > Math.abs(g.dx),
       onMoveShouldSetPanResponderCapture: (_, g) =>
-        g.dy > 5 && Math.abs(g.dy) > Math.abs(g.dx),
+        g.dy > 4 && Math.abs(g.dy) > Math.abs(g.dx),
       onPanResponderTerminationRequest: () => false,
       onShouldBlockNativeResponder: () => true,
+      onPanResponderGrant: () => {
+        setScrollEnabled(false);
+      },
       onPanResponderMove: (_, g) => {
         translateY.setValue(Math.max(0, g.dy));
       },
       onPanResponderRelease: (_, g) => finishDrag(g.dy, g.vy),
       onPanResponderTerminate: () => {
+        setScrollEnabled(true);
         Animated.spring(translateY, {
           toValue: 0,
           useNativeDriver: USE_NATIVE,
@@ -95,19 +107,23 @@ export function SwipeDownSheet({
     PanResponder.create({
       onMoveShouldSetPanResponder: (_, g) =>
         scrollYRef.current <= 2 &&
-        g.dy > 8 &&
-        Math.abs(g.dy) > Math.abs(g.dx) * 1.2,
+        g.dy > 6 &&
+        Math.abs(g.dy) > Math.abs(g.dx),
       onMoveShouldSetPanResponderCapture: (_, g) =>
         scrollYRef.current <= 2 &&
-        g.dy > 8 &&
-        Math.abs(g.dy) > Math.abs(g.dx) * 1.2,
+        g.dy > 6 &&
+        Math.abs(g.dy) > Math.abs(g.dx),
       onPanResponderTerminationRequest: () => false,
       onShouldBlockNativeResponder: () => true,
+      onPanResponderGrant: () => {
+        setScrollEnabled(false);
+      },
       onPanResponderMove: (_, g) => {
         translateY.setValue(Math.max(0, g.dy));
       },
       onPanResponderRelease: (_, g) => finishDrag(g.dy, g.vy),
       onPanResponderTerminate: () => {
+        setScrollEnabled(true);
         Animated.spring(translateY, {
           toValue: 0,
           useNativeDriver: USE_NATIVE,
@@ -137,6 +153,7 @@ export function SwipeDownSheet({
         </Animated.View>
 
         <Animated.View
+          collapsable={false}
           style={[
             styles.sheet,
             isTablet && {
@@ -148,6 +165,7 @@ export function SwipeDownSheet({
           ]}
         >
           <View
+            collapsable={false}
             {...headerPan.panHandlers}
             style={
               Platform.OS === "web"
@@ -166,8 +184,13 @@ export function SwipeDownSheet({
             </View>
           </View>
 
-          <View style={styles.bodyWrap} {...bodyPan.panHandlers}>
+          <View
+            collapsable={false}
+            style={styles.bodyWrap}
+            {...bodyPan.panHandlers}
+          >
             <ScrollView
+              ref={scrollViewRef}
               showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled"
               bounces={false}
@@ -208,6 +231,7 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     justifyContent: "flex-end",
+    direction: "rtl",
   },
   backdrop: {
     position: "absolute",
@@ -249,7 +273,7 @@ const styles = StyleSheet.create({
     fontSize: 16.5,
     fontFamily: FONTS.black,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
     marginHorizontal: 6,
   },

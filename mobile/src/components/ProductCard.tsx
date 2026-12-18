@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { CachedImage } from "@/components/CachedImage";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
-import { COLORS, FONTS, rtlAlignStart, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlAlignStart, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useFavorites } from "@/context/FavoritesContext";
 import { useToast } from "@/context/ToastContext";
 import { API_BASE_URL } from "@/services/api";
@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontFamily: FONTS.black,
     color: COLORS.text,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
     marginBottom: 2,
     width: "100%",
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     fontFamily: FONTS.regular,
     color: COLORS.textMuted,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
     lineHeight: 17,
     marginBottom: 8,

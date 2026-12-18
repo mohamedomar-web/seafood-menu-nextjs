@@ -2,7 +2,7 @@ import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
-import { COLORS, FONTS, rtlRow } from "@/constants/theme";
+import { COLORS, FONTS, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
 import { useResponsiveLayout } from "@/hooks/useResponsiveLayout";
 import type { CookingService } from "@/types";
 import { openWhatsApp } from "@/utils/contact";
@@ -102,14 +102,14 @@ const styles = StyleSheet.create({
     color: "#ffffff",
     fontSize: 15,
     fontFamily: FONTS.black,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
   },
   subtitle: {
     color: "#cbd5e1",
     fontSize: 11.5,
     fontFamily: FONTS.regular,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
   },
   grid: {
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
     color: "#fcd34d",
     fontSize: 11.5,
     fontFamily: FONTS.semiBold,
-    textAlign: "right",
+    textAlign: RTL_TEXT_ALIGN,
     writingDirection: "rtl",
   },
   waBtn: {

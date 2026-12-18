@@ -37,7 +37,16 @@ export const rtlRow = (): "row" | "row-reverse" =>
 export const rtlAlignStart = (): "flex-start" | "flex-end" =>
   isEffectiveRTL() ? "flex-start" : "flex-end";
 
+export const rtlTextAlign = (): "left" | "right" =>
+  Platform.OS === "web"
+    ? "right"
+    : I18nManager.isRTL
+      ? "left"
+      : "right";
+
+export const RTL_TEXT_ALIGN: "left" | "right" = rtlTextAlign();
+
 export const rtlInputStyle = {
-  textAlign: "right" as const,
+  textAlign: RTL_TEXT_ALIGN,
   writingDirection: "rtl" as const,
 };
