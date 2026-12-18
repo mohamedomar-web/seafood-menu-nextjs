@@ -8,11 +8,6 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "backgroundColor": "#0b1528",
-    "splash": {
-      "image": "./assets/icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#0b1528"
-    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.abuammar.seafood",
