@@ -42,12 +42,16 @@ export function SwipeDownSheet({
   const { isTablet, maxSheetWidth } = useResponsiveLayout();
   const translateY = useRef(new Animated.Value(0)).current;
   const scrollYRef = useRef(0);
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
   const setScrollEnabled = (enabled: boolean) => {
-    scrollViewRef.current?.setNativeProps?.({ scrollEnabled: enabled });
+    (
+      scrollViewRef.current as unknown as {
+        setNativeProps?: (props: { scrollEnabled: boolean }) => void;
+      } | null
+    )?.setNativeProps?.({ scrollEnabled: enabled });
   };
 
   useEffect(() => {
