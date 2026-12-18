@@ -1,20 +1,24 @@
-import React, { useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useMemo, useRef } from "react";
 import {
   Animated,
   Modal,
-  PanResponder,
   Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   View,
   type StyleProp,
   type ViewStyle,
 } from "react-native";
+import {
+  Gesture,
+  GestureDetector,
+  GestureHandlerRootView,
+  ScrollView as GHScrollView,
+} from "react-native-gesture-handler";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { COLORS, FONTS, rtlRow, RTL_TEXT_ALIGN } from "@/constants/theme";
+import { COLORS, FONTS, RTL_TEXT_ALIGN, rtlRow } from "@/constants/theme";
 import { useResponsiveLayout } from "@/hooks/useResponsiveLayout";
 
 interface SwipeDownSheetProps {
@@ -42,99 +46,92 @@ export function SwipeDownSheet({
   const { isTablet, maxSheetWidth } = useResponsiveLayout();
   const translateY = useRef(new Animated.Value(0)).current;
   const scrollYRef = useRef(0);
-  const scrollViewRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const dragStartScrollYRef = useRef(0);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
-
-  const setScrollEnabled = (enabled: boolean) => {
-    (
-      scrollViewRef.current as unknown as {
-        setNativeProps?: (props: { scrollEnabled: boolean }) => void;
-      } | null
-    )?.setNativeProps?.({ scrollEnabled: enabled });
-  };
 
   useEffect(() => {
     if (visible) {
       translateY.setValue(0);
       scrollYRef.current = 0;
-      setScrollEnabled(true);
+      dragStartScrollYRef.current = 0;
     }
   }, [visible, translateY]);
 
-  const finishDrag = (dy: number, vy: number) => {
-    setScrollEnabled(true);
-    if (dy > 75 || vy > 0.55) {
-      Animated.timing(translateY, {
-        toValue: 650,
-        duration: 160,
-        useNativeDriver: USE_NATIVE,
-      }).start(() => {
-        onCloseRef.current();
-      });
-    } else {
-      Animated.spring(translateY, {
-        toValue: 0,
-        bounciness: 6,
-        useNativeDriver: USE_NATIVE,
-      }).start();
-    }
-  };
+  const resetSpring = useCallback(() => {
+    Animated.spring(translateY, {
+      toValue: 0,
+      bounciness: 6,
+      useNativeDriver: USE_NATIVE,
+    }).start();
+  }, [translateY]);
 
-  const headerPan = useRef(
-    PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: (_, g) =>
-        g.dy > 4 && Math.abs(g.dy) > Math.abs(g.dx),
-      onMoveShouldSetPanResponderCapture: (_, g) =>
-        g.dy > 4 && Math.abs(g.dy) > Math.abs(g.dx),
-      onPanResponderTerminationRequest: () => false,
-      onShouldBlockNativeResponder: () => true,
-      onPanResponderGrant: () => {
-        setScrollEnabled(false);
-      },
-      onPanResponderMove: (_, g) => {
-        translateY.setValue(Math.max(0, g.dy));
-      },
-      onPanResponderRelease: (_, g) => finishDrag(g.dy, g.vy),
-      onPanResponderTerminate: () => {
-        setScrollEnabled(true);
-        Animated.spring(translateY, {
-          toValue: 0,
+  const finishDrag = useCallback(
+    (dy: number, vy: number) => {
+      if (dy > 75 || vy > 550) {
+        Animated.timing(translateY, {
+          toValue: 650,
+          duration: 160,
           useNativeDriver: USE_NATIVE,
-        }).start();
-      },
-    })
-  ).current;
+        }).start(() => {
+          onCloseRef.current();
+        });
+      } else {
+        resetSpring();
+      }
+    },
+    [translateY, resetSpring]
+  );
 
-  const bodyPan = useRef(
-    PanResponder.create({
-      onMoveShouldSetPanResponder: (_, g) =>
-        scrollYRef.current <= 2 &&
-        g.dy > 6 &&
-        Math.abs(g.dy) > Math.abs(g.dx),
-      onMoveShouldSetPanResponderCapture: (_, g) =>
-        scrollYRef.current <= 2 &&
-        g.dy > 6 &&
-        Math.abs(g.dy) > Math.abs(g.dx),
-      onPanResponderTerminationRequest: () => false,
-      onShouldBlockNativeResponder: () => true,
-      onPanResponderGrant: () => {
-        setScrollEnabled(false);
-      },
-      onPanResponderMove: (_, g) => {
-        translateY.setValue(Math.max(0, g.dy));
-      },
-      onPanResponderRelease: (_, g) => finishDrag(g.dy, g.vy),
-      onPanResponderTerminate: () => {
-        setScrollEnabled(true);
-        Animated.spring(translateY, {
-          toValue: 0,
-          useNativeDriver: USE_NATIVE,
-        }).start();
-      },
-    })
-  ).current;
+  const headerPan = useMemo(
+    () =>
+      Gesture.Pan()
+        .runOnJS(true)
+        .activeOffsetY(4)
+        .onUpdate((e) => {
+          translateY.setValue(Math.max(0, e.translationY));
+        })
+        .onEnd((e) => {
+          finishDrag(e.translationY, e.velocityY);
+        })
+        .onFinalize((_, success) => {
+          if (!success) resetSpring();
+        }),
+    [translateY, finishDrag, resetSpring]
+  );
+
+  const nativeScroll = useMemo(() => Gesture.Native(), []);
+
+  const bodyPan = useMemo(
+    () =>
+      Gesture.Pan()
+        .runOnJS(true)
+        .activeOffsetY(6)
+        .failOffsetY(-6)
+        .simultaneousWithExternalGesture(nativeScroll)
+        .onBegin(() => {
+          dragStartScrollYRef.current = scrollYRef.current;
+        })
+        .onUpdate((e) => {
+          if (dragStartScrollYRef.current <= 2 && scrollYRef.current <= 2) {
+            translateY.setValue(Math.max(0, e.translationY));
+          }
+        })
+        .onEnd((e) => {
+          if (dragStartScrollYRef.current <= 2) {
+            finishDrag(e.translationY, e.velocityY);
+          }
+        })
+        .onFinalize((_, success) => {
+          if (!success) resetSpring();
+        }),
+    [nativeScroll, translateY, finishDrag, resetSpring]
+  );
+
+  const bodyGesture = useMemo(
+    () => Gesture.Simultaneous(bodyPan, nativeScroll),
+    [bodyPan, nativeScroll]
+  );
 
   const backdropOpacity = translateY.interpolate({
     inputRange: [0, 350],
@@ -149,7 +146,7 @@ export function SwipeDownSheet({
       transparent
       onRequestClose={onClose}
     >
-      <View style={styles.root}>
+      <GestureHandlerRootView style={styles.root}>
         <Animated.View
           style={[styles.backdrop, { opacity: backdropOpacity }]}
         >
@@ -168,49 +165,46 @@ export function SwipeDownSheet({
             { maxHeight, transform: [{ translateY }] },
           ]}
         >
-          <View
-            collapsable={false}
-            {...headerPan.panHandlers}
-            style={
-              Platform.OS === "web"
-                ? ({ touchAction: "none", userSelect: "none" } as unknown as ViewStyle)
-                : undefined
-            }
-          >
-            <View style={styles.handleBar} />
-            <View style={[styles.header, { flexDirection: rtlRow() }]}>
-              <Text style={styles.title} numberOfLines={1}>
-                {title}
-              </Text>
-              <Pressable onPress={onClose} style={styles.closeBtn} hitSlop={8}>
-                <Ionicons name="close" size={20} color={COLORS.text} />
-              </Pressable>
-            </View>
-          </View>
-
-          <View
-            collapsable={false}
-            style={styles.bodyWrap}
-            {...bodyPan.panHandlers}
-          >
-            <ScrollView
-              ref={scrollViewRef}
-              showsVerticalScrollIndicator={false}
-              keyboardShouldPersistTaps="handled"
-              bounces={false}
-              overScrollMode="never"
-              nestedScrollEnabled
-              scrollEventThrottle={16}
-              onScroll={(e) => {
-                scrollYRef.current = e.nativeEvent.contentOffset.y;
-              }}
-              contentContainerStyle={[
-                styles.scrollContent,
-                contentContainerStyle,
-              ]}
+          <GestureDetector gesture={headerPan}>
+            <View
+              collapsable={false}
+              style={
+                Platform.OS === "web"
+                  ? ({ touchAction: "none", userSelect: "none" } as unknown as ViewStyle)
+                  : undefined
+              }
             >
-              {children}
-            </ScrollView>
+              <View style={styles.handleBar} />
+              <View style={[styles.header, { flexDirection: rtlRow() }]}>
+                <Text style={styles.title} numberOfLines={1}>
+                  {title}
+                </Text>
+                <Pressable onPress={onClose} style={styles.closeBtn} hitSlop={8}>
+                  <Ionicons name="close" size={20} color={COLORS.text} />
+                </Pressable>
+              </View>
+            </View>
+          </GestureDetector>
+
+          <View collapsable={false} style={styles.bodyWrap}>
+            <GestureDetector gesture={bodyGesture}>
+              <GHScrollView
+                showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+                bounces={false}
+                overScrollMode="never"
+                scrollEventThrottle={16}
+                onScroll={(e) => {
+                  scrollYRef.current = e.nativeEvent.contentOffset.y;
+                }}
+                contentContainerStyle={[
+                  styles.scrollContent,
+                  contentContainerStyle,
+                ]}
+              >
+                {children}
+              </GHScrollView>
+            </GestureDetector>
           </View>
 
           {footer ? (
@@ -226,7 +220,7 @@ export function SwipeDownSheet({
             <View style={{ height: Math.max(insets.bottom, 8) }} />
           )}
         </Animated.View>
-      </View>
+      </GestureHandlerRootView>
     </Modal>
   );
 }

@@ -5,6 +5,7 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import {
   useFonts,
   Cairo_400Regular,
@@ -92,7 +93,8 @@ export default function RootLayout() {
   }
 
   return (
-    <ErrorBoundary>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <ErrorBoundary>
       <SafeAreaProvider style={{ flex: 1, direction: "rtl" }}>
       <AuthProvider>
         <StorefrontProvider>
@@ -122,5 +124,6 @@ export default function RootLayout() {
       </AuthProvider>
     </SafeAreaProvider>
     </ErrorBoundary>
+    </GestureHandlerRootView>
   );
 }
