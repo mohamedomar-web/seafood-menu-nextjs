@@ -9,14 +9,14 @@
     "userInterfaceStyle": "light",
     "backgroundColor": "#0b1528",
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#0b1528"
     },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.abuammar.seafood",
-      "buildNumber": "2",
+      "buildNumber": "3",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSCameraUsageDescription": "التقاط صور الأصناف أو قائمة الأسعار اليومية لاستيرادها بالذكاء الاصطناعي",
@@ -31,9 +31,9 @@
     },
     "android": {
       "package": "com.abuammar.seafood",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#0b1528"
       },
       "blockedPermissions": [
@@ -57,7 +57,7 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#0b1528",
-          "image": "./assets/splash-icon.png",
+          "image": "./assets/icon.png",
           "imageWidth": 200,
           "resizeMode": "contain"
         }
@@ -67,8 +67,23 @@
         "expo-localization",
         {
           "supportedLocales": {
-            "ios": ["ar"],
-            "android": ["ar"]
+            "ios": [
+              "ar"
+            ],
+            "android": [
+              "ar"
+            ]
+          }
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "enablePngCrunchInReleaseBuilds": true,
+            "buildArchs": ["arm64-v8a"]
           }
         }
       ]
